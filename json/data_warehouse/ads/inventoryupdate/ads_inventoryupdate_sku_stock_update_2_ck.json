@@ -1,0 +1,89 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ads_inventoryupdate_sku_stock_update_tmp",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "string"
+              },
+              {
+                "index": "1",
+                "type": "string"
+              },
+              {
+                "index": "2",
+                "type": "string"
+              },
+              {
+                "index": "3",
+                "type": "string"
+              },
+              {
+                "index": "4",
+                "type": "double"
+              },
+              {
+                "index": "5",
+                "type": "double"
+              },
+              {
+                "index": "6",
+                "type": "double"
+              },
+              {
+                "index": "7",
+                "type": "double"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_write_username%",
+            "password": "%clickhouse_gzqp_prod_write_password%",
+            "column": [
+              "platform_code",
+              "shop_code",
+              "sku",
+              "reference_code",
+              "real_stock",
+              "original_stock",
+              "online_stock_update",
+              "stock_update_reason"
+            ],
+            "preSql": [
+              "ALTER TABLE ads_inventoryupdate_sku_stock_update DELETE WHERE dt=today()-1"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "ads_inventoryupdate_sku_stock_update"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_gzqp_prod_write_host%:%clickhouse_gzqp_prod_write_port%/%clickhouse_gzqp_prod_write_dbname%?socket_timeout=5000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

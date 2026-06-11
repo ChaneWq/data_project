@@ -1,0 +1,109 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "splitPk": "",
+            "connection": [
+              {
+                "querySql": [
+                  "SELECT\n    id,\n    dt,\n    supplier_code,\n    supplier_name,\n    warehouse,\n    brand,\n    reference_code,\n    code_on_bundle,\n    weight_kg,\n    inventory,\n    price,\n    create_time,\n    match_code,\n    weight,\n    core_price\nFROM supply_inventory\nORDER BY dt DESC\nLIMIT 1 BY code_on_bundle;"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_pricefix_supply_supply_inventory_tmp",
+            "fileName": "ods_pricefix_supply_supply_inventory_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "string"
+              },
+              {
+                "name": "dt",
+                "type": "string"
+              },
+              {
+                "name": "supplier_code",
+                "type": "string"
+              },
+              {
+                "name": "supplier_name",
+                "type": "string"
+              },
+              {
+                "name": "warehouse",
+                "type": "string"
+              },
+              {
+                "name": "brand",
+                "type": "string"
+              },
+              {
+                "name": "reference_code",
+                "type": "string"
+              },
+              {
+                "name": "code_on_bundle",
+                "type": "string"
+              },
+              {
+                "name": "weight_kg",
+                "type": "double"
+              },
+              {
+                "name": "inventory",
+                "type": "int"
+              },
+              {
+                "name": "price",
+                "type": "double"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "match_code",
+                "type": "smallint"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "core_price",
+                "type": "double"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

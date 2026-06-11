@@ -1,0 +1,109 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ads_data_integration_goods_systemproduct_detail_tmp",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "double"
+              },
+              {
+                "index": "1",
+                "type": "double"
+              },
+              {
+                "index": "2",
+                "type": "string"
+              },
+              {
+                "index": "3",
+                "type": "string"
+              },
+              {
+                "index": "4",
+                "type": "string"
+              },
+              {
+                "index": "5",
+                "type": "string"
+              },
+              {
+                "index": "6",
+                "type": "string"
+              },
+              {
+                "index": "7",
+                "type": "string"
+              },
+              {
+                "index": "8",
+                "type": "double"
+              },
+              {
+                "index": "9",
+                "type": "double"
+              },
+              {
+                "index": "10",
+                "type": "double"
+              },
+              {
+                "index": "11",
+                "type": "double"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_write_username%",
+            "password": "%clickhouse_gzqp_prod_write_password%",
+            "column": [
+              "system_product_id",
+              "multi_brand_system_product_id",
+              "reference_code",
+              "bundle_system_product",
+              "category",
+              "category_first_name",
+              "category_second_name",
+              "category_third_name",
+              "stock",
+              "price",
+              "weight",
+              "weight_unit"
+            ],
+            "preSql": [
+              "ALTER TABLE ads_data_integration_goods_systemproduct_detail DELETE WHERE dt=today()-1"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "ads_data_integration_goods_systemproduct_detail"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_gzqp_prod_write_host%:%clickhouse_gzqp_prod_write_port%/%clickhouse_gzqp_prod_write_dbname%?socket_timeout=5000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

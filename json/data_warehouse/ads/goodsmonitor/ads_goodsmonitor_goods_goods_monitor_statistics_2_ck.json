@@ -1,0 +1,219 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ads_goodsmonitor_goods_goods_monitor_statistics_tmp",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "string"
+              },
+              {
+                "index": "1",
+                "type": "double"
+              },
+              {
+                "index": "2",
+                "type": "string"
+              },
+              {
+                "index": "3",
+                "type": "string"
+              },
+              {
+                "index": "4",
+                "type": "string"
+              },
+              {
+                "index": "5",
+                "type": "string"
+              },
+              {
+                "index": "6",
+                "type": "double"
+              },
+              {
+                "index": "7",
+                "type": "double"
+              },
+              {
+                "index": "8",
+                "type": "double"
+              },
+              {
+                "index": "9",
+                "type": "double"
+              },
+              {
+                "index": "10",
+                "type": "double"
+              },
+              {
+                "index": "11",
+                "type": "double"
+              },
+              {
+                "index": "12",
+                "type": "double"
+              },
+              {
+                "index": "13",
+                "type": "double"
+              },
+              {
+                "index": "14",
+                "type": "string"
+              },
+              {
+                "index": "15",
+                "type": "string"
+              },
+              {
+                "index": "16",
+                "type": "double"
+              },
+              {
+                "index": "17",
+                "type": "double"
+              },
+              {
+                "index": "18",
+                "type": "double"
+              },
+              {
+                "index": "19",
+                "type": "double"
+              },
+              {
+                "index": "20",
+                "type": "double"
+              },
+              {
+                "index": "21",
+                "type": "double"
+              },
+              {
+                "index": "22",
+                "type": "double"
+              },
+              {
+                "index": "23",
+                "type": "double"
+              },
+              {
+                "index": "24",
+                "type": "double"
+              },
+              {
+                "index": "25",
+                "type": "double"
+              },
+              {
+                "index": "26",
+                "type": "double"
+              },
+              {
+                "index": "27",
+                "type": "double"
+              },
+              {
+                "index": "28",
+                "type": "double"
+              },
+              {
+                "index": "29",
+                "type": "double"
+              },
+              {
+                "index": "30",
+                "type": "double"
+              },
+              {
+                "index": "31",
+                "type": "double"
+              },
+              {
+                "index": "32",
+                "type": "double"
+              },
+              {
+                "index": "33",
+                "type": "double"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_bigdata_username%",
+            "password": "%clickhouse_bigdata_password%",
+            "column": [
+              "ReferenceCode",
+              "Source",
+              "brand",
+              "category",
+              "category_third_name",
+              "SupplierName",
+              "Price",
+              "Freight",
+              "Stock",
+              "IsValid",
+              "TrialStaus",
+              "BillsStatus",
+              "TrialReason",
+              "BillsErrorReason",
+              "CreateDateTime",
+              "TrDateTime",
+              "Fitment_count",
+              "publish_platform_count",
+              "publish_shop_count_ebay",
+              "listing_count_ebay",
+              "publish_shop_count_amazon",
+              "listing_count_amazon",
+              "total_sale_price",
+              "total_sale_price_ebay",
+              "total_sale_price_amazon",
+              "total_sale_price_walmart",
+              "sale_order_count",
+              "gross_profit",
+              "gross_profit_rate",
+              "Return_Good_count",
+              "Return_Good_count_rate",
+              "Refund_price",
+              "Refund_count",
+              "Refund_rate"
+            ],
+            "preSql": [
+              "ALTER TABLE ads_goodsmonitor_goods_goods_monitor_statistics DELETE WHERE dt=today()-1"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "ads_goodsmonitor_goods_goods_monitor_statistics"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_bigdata_host%:%clickhouse_bigdata_port%/%clickhouse_bigdata_dbname%?socket_timeout=5000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

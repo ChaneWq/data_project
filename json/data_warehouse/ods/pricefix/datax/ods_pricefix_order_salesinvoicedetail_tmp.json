@@ -1,0 +1,226 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`SalesInvoiceDetailId`",
+              "`SalesInvoiceId`",
+              "`GoodsCode`",
+              "`LCGoodsCode`",
+              "`LineCode`",
+              "`PartNumber`",
+              "`ShippedQty`",
+              "`EstimatePrice`",
+              "`EstimateFreight`",
+              "`ActualPrice`",
+              "`ActualFreight`",
+              "`BillPrice`",
+              "`BillFreight`",
+              "`Core`",
+              "`Currency`",
+              "`ClientSKU`",
+              "`GuadanCode`",
+              "`ProductLenght`",
+              "`ProductWidth`",
+              "`ProductHeight`",
+              "`ExcessiveWeight`",
+              "`ShipWeight`",
+              "`Wey`",
+              "`CreateMan`",
+              "`PartNo`",
+              "`OriginalPartNo`",
+              "`MasterLC`",
+              "`Brand`",
+              "`RelationNo`",
+              "`ProductSku`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`",
+              "`pkgid`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "SalesInvoiceDetail"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_pricefix_order_salesinvoicedetail_tmp",
+            "fileName": "ods_pricefix_order_salesinvoicedetail_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "salesinvoicedetailid",
+                "type": "bigint"
+              },
+              {
+                "name": "salesinvoiceid",
+                "type": "bigint"
+              },
+              {
+                "name": "goodscode",
+                "type": "string"
+              },
+              {
+                "name": "lcgoodscode",
+                "type": "string"
+              },
+              {
+                "name": "linecode",
+                "type": "string"
+              },
+              {
+                "name": "partnumber",
+                "type": "string"
+              },
+              {
+                "name": "shippedqty",
+                "type": "int"
+              },
+              {
+                "name": "estimateprice",
+                "type": "string"
+              },
+              {
+                "name": "estimatefreight",
+                "type": "string"
+              },
+              {
+                "name": "actualprice",
+                "type": "string"
+              },
+              {
+                "name": "actualfreight",
+                "type": "string"
+              },
+              {
+                "name": "billprice",
+                "type": "string"
+              },
+              {
+                "name": "billfreight",
+                "type": "string"
+              },
+              {
+                "name": "core",
+                "type": "string"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "clientsku",
+                "type": "string"
+              },
+              {
+                "name": "guadancode",
+                "type": "string"
+              },
+              {
+                "name": "productlenght",
+                "type": "string"
+              },
+              {
+                "name": "productwidth",
+                "type": "string"
+              },
+              {
+                "name": "productheight",
+                "type": "string"
+              },
+              {
+                "name": "excessiveweight",
+                "type": "string"
+              },
+              {
+                "name": "shipweight",
+                "type": "string"
+              },
+              {
+                "name": "wey",
+                "type": "smallint"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "partno",
+                "type": "string"
+              },
+              {
+                "name": "originalpartno",
+                "type": "string"
+              },
+              {
+                "name": "masterlc",
+                "type": "string"
+              },
+              {
+                "name": "brand",
+                "type": "string"
+              },
+              {
+                "name": "relationno",
+                "type": "string"
+              },
+              {
+                "name": "productsku",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              },
+              {
+                "name": "pkgid",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

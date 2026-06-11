@@ -1,0 +1,121 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`ProductFitmentId`",
+              "`ProductId`",
+              "`FitmentCode`",
+              "`PartTypeId`",
+              "`PositionId`",
+              "`Qty`",
+              "`VehicleOther`",
+              "`IsValid`",
+              "`Note`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "productfitment"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_datasync_systemproduct_productfitment_tmp",
+            "fileName": "ods_datasync_systemproduct_productfitment_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "productfitmentid",
+                "type": "bigint"
+              },
+              {
+                "name": "productid",
+                "type": "bigint"
+              },
+              {
+                "name": "fitmentcode",
+                "type": "string"
+              },
+              {
+                "name": "parttypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "positionid",
+                "type": "bigint"
+              },
+              {
+                "name": "qty",
+                "type": "bigint"
+              },
+              {
+                "name": "vehicleother",
+                "type": "string"
+              },
+              {
+                "name": "isvalid",
+                "type": "smallint"
+              },
+              {
+                "name": "note",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

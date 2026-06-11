@@ -1,0 +1,381 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "id",
+              "item_type",
+              "currency",
+              "site",
+              "country",
+              "title",
+              "sub_title",
+              "sku",
+              "reference_code",
+              "primary_category_id",
+              "secondary_category_id",
+              "listing_type",
+              "start_price",
+              "listing_duration",
+              "location",
+              "postal_code",
+              "cross_border_trade",
+              "quantity",
+              "payment_profile_id",
+              "shipping_profile_id",
+              "return_profile_id",
+              "weight",
+              "weight_unit",
+              "condition_id",
+              "condition_description",
+              "auto_pay",
+              "picture_details_gallery_type",
+              "promotional",
+              "promotional_start_time",
+              "promotional_end_time",
+              "account_site_setting_id",
+              "pc_account_site_template_id",
+              "watermark_id",
+              "smart_choose_goods_id",
+              "smart_goods_id",
+              "system_product_id",
+              "category_first_id",
+              "category_second_id",
+              "category_third_id",
+              "platform_id",
+              "shop_id",
+              "account",
+              "brand_id",
+              "brand",
+              "part_type",
+              "inventory",
+              "main_picture_url",
+              "item_id",
+              "item_url",
+              "position_content",
+              "package_included",
+              "audit_status",
+              "audit_time",
+              "audit_remark",
+              "audit_user_id",
+              "published_status",
+              "published_time",
+              "recharging_time",
+              "end_time",
+              "push_status",
+              "push_error",
+              "push_time",
+              "create_time",
+              "update_time",
+              "create_user_id",
+              "update_user_id"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "smart_listing_ebay"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_inventoryupdate_smart_listing_ebay_tmp",
+            "fileName": "ods_inventoryupdate_smart_listing_ebay_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "item_type",
+                "type": "int"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "site",
+                "type": "string"
+              },
+              {
+                "name": "country",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "sub_title",
+                "type": "string"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              },
+              {
+                "name": "reference_code",
+                "type": "string"
+              },
+              {
+                "name": "primary_category_id",
+                "type": "string"
+              },
+              {
+                "name": "secondary_category_id",
+                "type": "string"
+              },
+              {
+                "name": "listing_type",
+                "type": "string"
+              },
+              {
+                "name": "start_price",
+                "type": "double"
+              },
+              {
+                "name": "listing_duration",
+                "type": "string"
+              },
+              {
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "name": "postal_code",
+                "type": "string"
+              },
+              {
+                "name": "cross_border_trade",
+                "type": "string"
+              },
+              {
+                "name": "quantity",
+                "type": "bigint"
+              },
+              {
+                "name": "payment_profile_id",
+                "type": "bigint"
+              },
+              {
+                "name": "shipping_profile_id",
+                "type": "bigint"
+              },
+              {
+                "name": "return_profile_id",
+                "type": "bigint"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "weight_unit",
+                "type": "string"
+              },
+              {
+                "name": "condition_id",
+                "type": "bigint"
+              },
+              {
+                "name": "condition_description",
+                "type": "string"
+              },
+              {
+                "name": "auto_pay",
+                "type": "int"
+              },
+              {
+                "name": "picture_details_gallery_type",
+                "type": "int"
+              },
+              {
+                "name": "promotional",
+                "type": "int"
+              },
+              {
+                "name": "promotional_start_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "promotional_end_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "account_site_setting_id",
+                "type": "bigint"
+              },
+              {
+                "name": "pc_account_site_template_id",
+                "type": "bigint"
+              },
+              {
+                "name": "watermark_id",
+                "type": "bigint"
+              },
+              {
+                "name": "smart_choose_goods_id",
+                "type": "bigint"
+              },
+              {
+                "name": "smart_goods_id",
+                "type": "bigint"
+              },
+              {
+                "name": "system_product_id",
+                "type": "bigint"
+              },
+              {
+                "name": "category_first_id",
+                "type": "bigint"
+              },
+              {
+                "name": "category_second_id",
+                "type": "bigint"
+              },
+              {
+                "name": "category_third_id",
+                "type": "bigint"
+              },
+              {
+                "name": "platform_id",
+                "type": "bigint"
+              },
+              {
+                "name": "shop_id",
+                "type": "bigint"
+              },
+              {
+                "name": "account",
+                "type": "string"
+              },
+              {
+                "name": "brand_id",
+                "type": "string"
+              },
+              {
+                "name": "brand",
+                "type": "string"
+              },
+              {
+                "name": "part_type",
+                "type": "string"
+              },
+              {
+                "name": "inventory",
+                "type": "bigint"
+              },
+              {
+                "name": "main_picture_url",
+                "type": "string"
+              },
+              {
+                "name": "item_id",
+                "type": "string"
+              },
+              {
+                "name": "item_url",
+                "type": "string"
+              },
+              {
+                "name": "position_content",
+                "type": "string"
+              },
+              {
+                "name": "package_included",
+                "type": "string"
+              },
+              {
+                "name": "audit_status",
+                "type": "int"
+              },
+              {
+                "name": "audit_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "audit_remark",
+                "type": "string"
+              },
+              {
+                "name": "audit_user_id",
+                "type": "bigint"
+              },
+              {
+                "name": "published_status",
+                "type": "int"
+              },
+              {
+                "name": "published_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "recharging_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "end_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "push_status",
+                "type": "int"
+              },
+              {
+                "name": "push_error",
+                "type": "string"
+              },
+              {
+                "name": "push_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "create_user_id",
+                "type": "string"
+              },
+              {
+                "name": "update_user_id",
+                "type": "bigint"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

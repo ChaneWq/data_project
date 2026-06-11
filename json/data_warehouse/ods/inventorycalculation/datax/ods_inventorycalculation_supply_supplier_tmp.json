@@ -1,0 +1,146 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`SupplierId`",
+              "`SupplierCode`",
+              "`SupplierName`",
+              "`IsValid`",
+              "`ProfitMonitoringType`",
+              "`IsMonthlyStatement`",
+              "`TrackingNoPush`",
+              "`ReturnReceiptWarningAging`",
+              "`Telephone`",
+              "`PayableMonthlyStatement`",
+              "`AutomaticDelivery`",
+              "`SupplyPriceRatio`",
+              "`Particulars`",
+              "`Note`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "Supplier"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_inventorycalculation_supply_supplier_tmp",
+            "fileName": "ods_inventorycalculation_supply_supplier_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "supplierid",
+                "type": "bigint"
+              },
+              {
+                "name": "suppliercode",
+                "type": "string"
+              },
+              {
+                "name": "suppliername",
+                "type": "string"
+              },
+              {
+                "name": "isvalid",
+                "type": "smallint"
+              },
+              {
+                "name": "profitmonitoringtype",
+                "type": "smallint"
+              },
+              {
+                "name": "ismonthlystatement",
+                "type": "smallint"
+              },
+              {
+                "name": "trackingnopush",
+                "type": "smallint"
+              },
+              {
+                "name": "returnreceiptwarningaging",
+                "type": "int"
+              },
+              {
+                "name": "telephone",
+                "type": "string"
+              },
+              {
+                "name": "payablemonthlystatement",
+                "type": "smallint"
+              },
+              {
+                "name": "automaticdelivery",
+                "type": "smallint"
+              },
+              {
+                "name": "supplypriceratio",
+                "type": "double"
+              },
+              {
+                "name": "particulars",
+                "type": "string"
+              },
+              {
+                "name": "note",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

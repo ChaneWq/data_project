@@ -1,0 +1,46 @@
+USE %hive_db_name%;
+-- 插入临时分区
+-- select *
+-- FROM ads_amazon_everyday_bundle_calculate;
+insert overwrite table ads_everyday_referencecode_calculate_tmp
+select bundle,
+       categorythirdname,
+       brand,
+       source,
+       stock_systemprouct,
+       price_systemprodct,
+       isvalid,
+       suppliername,
+       freight,
+       weight,
+       trialstatus,
+       trialreason,
+       billsstatus,
+       billserrorreason,
+       createdatetime,
+       trdatetime,
+       stock_real,
+       price_real,
+       supplier_name,
+       ebay_shop_cnt,
+       ebay_listing_cnt,
+       ebay_smart_shop_cnt,
+       ebay_smart_listing_cnt,
+       amazon_shop_cnt,
+       amazon_listing_cnt,
+       sale_order_cnt,
+       return_order_cnt,
+       amazon_image_remark,
+       exist_amazon_image,
+       max_sale_date,
+       max_return_date,
+       fitment_code_cnt,
+       spilt_file,
+       bundlestatus,
+       prohibited_categories,
+       min_sale_quantity,
+       ismainpicture,
+       before_1970,
+       smart_amazon_listing_cnt
+from ads_everyday_referencecode_calculate
+where dt = `current_date`();

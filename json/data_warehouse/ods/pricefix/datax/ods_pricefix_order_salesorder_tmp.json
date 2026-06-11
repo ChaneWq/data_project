@@ -1,0 +1,456 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`SalesOrderId`",
+              "`OrderNo`",
+              "`ReferenceNo`",
+              "`ClientOrderCode`",
+              "`SalesRecordNumber`",
+              "`TransactionId`",
+              "`ClientUserAccount`",
+              "`ShopCode`",
+              "`ShopName`",
+              "`ShipService`",
+              "`ChannelCode`",
+              "`ChannelName`",
+              "`OrderPayStatus`",
+              "`OrderStatus`",
+              "`OrderSendStatus`",
+              "`IsDisassembly`",
+              "`TrackingNoUpStatus`",
+              "`OrderDate`",
+              "`OrderPayDate`",
+              "`HandleByTime`",
+              "`MaxEstimatedDeliveryDate`",
+              "`MinEstimatedDeliveryDate`",
+              "`ShippedOnDate`",
+              "`Currency`",
+              "`SalesTotalPrice`",
+              "`SalesFreight`",
+              "`TaxesFees`",
+              "`EstimateTotal`",
+              "`EstimateFreight`",
+              "`ConsigneeCountry`",
+              "`ConsigneeProvince`",
+              "`ConsigneeCity`",
+              "`ConsigneeCompany`",
+              "`ConsigneeZipCode`",
+              "`ConsigneeFirstName`",
+              "`ConsigneeLastName`",
+              "`ConsigneeEmail`",
+              "`ConsigneeTelephone`",
+              "`ConsigneeAddress1`",
+              "`ConsigneeAddress2`",
+              "`ConsigneeAddress3`",
+              "`DeliveryCode`",
+              "`DeliveryName`",
+              "`SupplierCode`",
+              "`SupplierName`",
+              "`PlatformDeliveryCode`",
+              "`PlatformDeliveryName`",
+              "`SupplierPlatformStockCode`",
+              "`SupplierPlatformStockName`",
+              "`DiscountAmount`",
+              "`PaymentMethods`",
+              "`IsFollowup`",
+              "`IsCanSend`",
+              "`OrderNote`",
+              "`CreateMan`",
+              "`ProfitStatus`",
+              "`ShouldReceivablesDailyStatus`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`",
+              "`ErrorType`",
+              "`ErrorMessage`",
+              "`CustomerServiceOpinion`",
+              "`CustomerServiceStatus`",
+              "`IsRefund`",
+              "`RefundStatus`",
+              "`IsReturnGoods`",
+              "`ReturnGoodsStatus`",
+              "`IsRetransmission`",
+              "`RetransmissionStatus`",
+              "`IsExchangeGoods`",
+              "`ExchangeGoodsStatus`",
+              "`IsWrongHairLeakage`",
+              "`WrongHairLeakageStatus`",
+              "`OrderType`",
+              "`CustomerServiceMessage`",
+              "`AccountCode`",
+              "`AccountName`",
+              "`OriginalOrderNo`",
+              "`IsGSP`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "SalesOrder"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_pricefix_order_salesorder_tmp",
+            "fileName": "ods_pricefix_order_salesorder_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "salesorderid",
+                "type": "bigint"
+              },
+              {
+                "name": "orderno",
+                "type": "string"
+              },
+              {
+                "name": "referenceno",
+                "type": "string"
+              },
+              {
+                "name": "clientordercode",
+                "type": "string"
+              },
+              {
+                "name": "salesrecordnumber",
+                "type": "string"
+              },
+              {
+                "name": "transactionid",
+                "type": "string"
+              },
+              {
+                "name": "clientuseraccount",
+                "type": "string"
+              },
+              {
+                "name": "shopcode",
+                "type": "string"
+              },
+              {
+                "name": "shopname",
+                "type": "string"
+              },
+              {
+                "name": "shipservice",
+                "type": "string"
+              },
+              {
+                "name": "channelcode",
+                "type": "string"
+              },
+              {
+                "name": "channelname",
+                "type": "string"
+              },
+              {
+                "name": "orderpaystatus",
+                "type": "int"
+              },
+              {
+                "name": "orderstatus",
+                "type": "int"
+              },
+              {
+                "name": "ordersendstatus",
+                "type": "int"
+              },
+              {
+                "name": "isdisassembly",
+                "type": "int"
+              },
+              {
+                "name": "trackingnoupstatus",
+                "type": "int"
+              },
+              {
+                "name": "orderdate",
+                "type": "timestamp"
+              },
+              {
+                "name": "orderpaydate",
+                "type": "timestamp"
+              },
+              {
+                "name": "handlebytime",
+                "type": "timestamp"
+              },
+              {
+                "name": "maxestimateddeliverydate",
+                "type": "timestamp"
+              },
+              {
+                "name": "minestimateddeliverydate",
+                "type": "timestamp"
+              },
+              {
+                "name": "shippedondate",
+                "type": "timestamp"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "salestotalprice",
+                "type": "double"
+              },
+              {
+                "name": "salesfreight",
+                "type": "double"
+              },
+              {
+                "name": "taxesfees",
+                "type": "double"
+              },
+              {
+                "name": "estimatetotal",
+                "type": "double"
+              },
+              {
+                "name": "estimatefreight",
+                "type": "double"
+              },
+              {
+                "name": "consigneecountry",
+                "type": "string"
+              },
+              {
+                "name": "consigneeprovince",
+                "type": "string"
+              },
+              {
+                "name": "consigneecity",
+                "type": "string"
+              },
+              {
+                "name": "consigneecompany",
+                "type": "string"
+              },
+              {
+                "name": "consigneezipcode",
+                "type": "string"
+              },
+              {
+                "name": "consigneefirstname",
+                "type": "string"
+              },
+              {
+                "name": "consigneelastname",
+                "type": "string"
+              },
+              {
+                "name": "consigneeemail",
+                "type": "string"
+              },
+              {
+                "name": "consigneetelephone",
+                "type": "string"
+              },
+              {
+                "name": "consigneeaddress1",
+                "type": "string"
+              },
+              {
+                "name": "consigneeaddress2",
+                "type": "string"
+              },
+              {
+                "name": "consigneeaddress3",
+                "type": "string"
+              },
+              {
+                "name": "deliverycode",
+                "type": "string"
+              },
+              {
+                "name": "deliveryname",
+                "type": "string"
+              },
+              {
+                "name": "suppliercode",
+                "type": "string"
+              },
+              {
+                "name": "suppliername",
+                "type": "string"
+              },
+              {
+                "name": "platformdeliverycode",
+                "type": "string"
+              },
+              {
+                "name": "platformdeliveryname",
+                "type": "string"
+              },
+              {
+                "name": "supplierplatformstockcode",
+                "type": "string"
+              },
+              {
+                "name": "supplierplatformstockname",
+                "type": "string"
+              },
+              {
+                "name": "discountamount",
+                "type": "double"
+              },
+              {
+                "name": "paymentmethods",
+                "type": "string"
+              },
+              {
+                "name": "isfollowup",
+                "type": "int"
+              },
+              {
+                "name": "iscansend",
+                "type": "int"
+              },
+              {
+                "name": "ordernote",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "profitstatus",
+                "type": "int"
+              },
+              {
+                "name": "shouldreceivablesdailystatus",
+                "type": "int"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              },
+              {
+                "name": "errortype",
+                "type": "int"
+              },
+              {
+                "name": "errormessage",
+                "type": "string"
+              },
+              {
+                "name": "customerserviceopinion",
+                "type": "string"
+              },
+              {
+                "name": "customerservicestatus",
+                "type": "int"
+              },
+              {
+                "name": "isrefund",
+                "type": "int"
+              },
+              {
+                "name": "refundstatus",
+                "type": "int"
+              },
+              {
+                "name": "isreturngoods",
+                "type": "int"
+              },
+              {
+                "name": "returngoodsstatus",
+                "type": "int"
+              },
+              {
+                "name": "isretransmission",
+                "type": "int"
+              },
+              {
+                "name": "retransmissionstatus",
+                "type": "int"
+              },
+              {
+                "name": "isexchangegoods",
+                "type": "int"
+              },
+              {
+                "name": "exchangegoodsstatus",
+                "type": "int"
+              },
+              {
+                "name": "iswronghairleakage",
+                "type": "int"
+              },
+              {
+                "name": "wronghairleakagestatus",
+                "type": "int"
+              },
+              {
+                "name": "ordertype",
+                "type": "int"
+              },
+              {
+                "name": "customerservicemessage",
+                "type": "string"
+              },
+              {
+                "name": "accountcode",
+                "type": "string"
+              },
+              {
+                "name": "accountname",
+                "type": "string"
+              },
+              {
+                "name": "originalorderno",
+                "type": "string"
+              },
+              {
+                "name": "isgsp",
+                "type": "smallint"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

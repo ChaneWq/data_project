@@ -1,0 +1,216 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`MultiBrandSystemProductId`",
+              "`ReferenceCode`",
+              "`ProductCode`",
+              "`MultiBrandBundleId`",
+              "`Title`",
+              "`SubTitle`",
+              "`MPN`",
+              "`UPC`",
+              "`Stock`",
+              "`Price`",
+              "`Currency`",
+              "`Length`",
+              "`Height`",
+              "`Width`",
+              "`SizeUnit`",
+              "`Weight`",
+              "`WeightUnit`",
+              "`ShortDescription`",
+              "`Description`",
+              "`SupplierCode`",
+              "`SupplierName`",
+              "`Freight`",
+              "`BillsStatus`",
+              "`BillsErrorReason`",
+              "`TrialStaus`",
+              "`TrialReason`",
+              "`TrialTime`",
+              "`IsValid`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "multibrandsystemproduct"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_pricefix_systemproduct_multibrandsystemproduct_tmp",
+            "fileName": "ods_pricefix_systemproduct_multibrandsystemproduct_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "multibrandsystemproductid",
+                "type": "bigint"
+              },
+              {
+                "name": "referencecode",
+                "type": "string"
+              },
+              {
+                "name": "productcode",
+                "type": "string"
+              },
+              {
+                "name": "multibrandbundleid",
+                "type": "bigint"
+              },
+              {
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "type": "string"
+              },
+              {
+                "name": "mpn",
+                "type": "string"
+              },
+              {
+                "name": "upc",
+                "type": "string"
+              },
+              {
+                "name": "stock",
+                "type": "bigint"
+              },
+              {
+                "name": "price",
+                "type": "double"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "length",
+                "type": "double"
+              },
+              {
+                "name": "height",
+                "type": "double"
+              },
+              {
+                "name": "width",
+                "type": "double"
+              },
+              {
+                "name": "sizeunit",
+                "type": "smallint"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "weightunit",
+                "type": "smallint"
+              },
+              {
+                "name": "shortdescription",
+                "type": "string"
+              },
+              {
+                "name": "description",
+                "type": "string"
+              },
+              {
+                "name": "suppliercode",
+                "type": "string"
+              },
+              {
+                "name": "suppliername",
+                "type": "string"
+              },
+              {
+                "name": "freight",
+                "type": "double"
+              },
+              {
+                "name": "billsstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "billserrorreason",
+                "type": "smallint"
+              },
+              {
+                "name": "trialstaus",
+                "type": "smallint"
+              },
+              {
+                "name": "trialreason",
+                "type": "smallint"
+              },
+              {
+                "name": "trialtime",
+                "type": "timestamp"
+              },
+              {
+                "name": "isvalid",
+                "type": "smallint"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

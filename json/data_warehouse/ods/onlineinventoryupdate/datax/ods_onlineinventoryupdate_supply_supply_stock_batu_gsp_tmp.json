@@ -1,0 +1,72 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "warehouse",
+              "part_number",
+              "qyt",
+              "dt"
+            ],
+            "where": "dt=toString(today())",
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "supply_stock_batu_gsp"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_onlineinventoryupdate_supply_supply_stock_batu_gsp_tmp",
+            "fileName": "ods_onlineinventoryupdate_supply_supply_stock_batu_gsp_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "warehouse",
+                "type": "string"
+              },
+              {
+                "name": "part_number",
+                "type": "string"
+              },
+              {
+                "name": "qyt",
+                "type": "int"
+              },
+              {
+                "name": "dt",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

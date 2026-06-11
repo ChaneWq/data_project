@@ -1,0 +1,97 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "line",
+              "part",
+              "cost",
+              "core_price",
+              "super_stock",
+              "vendor_stock",
+              "packs",
+              "stock",
+              "dt"
+            ],
+            "where": "dt=(SELECT max(dt) FROM supply_stock_pa)",
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "supply_stock_pa"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_inventorycalculation_supply_supply_stock_pa_tmp",
+            "fileName": "ods_inventorycalculation_supply_supply_stock_pa_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "line",
+                "type": "string"
+              },
+              {
+                "name": "part",
+                "type": "string"
+              },
+              {
+                "name": "cost",
+                "type": "double"
+              },
+              {
+                "name": "core_price",
+                "type": "double"
+              },
+              {
+                "name": "super_stock",
+                "type": "int"
+              },
+              {
+                "name": "vendor_stock",
+                "type": "int"
+              },
+              {
+                "name": "packs",
+                "type": "int"
+              },
+              {
+                "name": "stock",
+                "type": "int"
+              },
+              {
+                "name": "dt",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

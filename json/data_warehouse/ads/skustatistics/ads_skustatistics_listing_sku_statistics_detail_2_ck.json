@@ -1,0 +1,99 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ads_skustatistics_listing_sku_statistics_detail_tmp",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "string"
+              },
+              {
+                "index": "1",
+                "type": "string"
+              },
+              {
+                "index": "2",
+                "type": "double"
+              },
+              {
+                "index": "3",
+                "type": "double"
+              },
+              {
+                "index": "4",
+                "type": "double"
+              },
+              {
+                "index": "5",
+                "type": "double"
+              },
+              {
+                "index": "6",
+                "type": "double"
+              },
+              {
+                "index": "7",
+                "type": "double"
+              },
+              {
+                "index": "8",
+                "type": "double"
+              },
+              {
+                "index": "9",
+                "type": "double"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_bigdata_username%",
+            "password": "%clickhouse_bigdata_password%",
+            "column": [
+              "platform",
+              "shop_name",
+              "wait_for_publish_cnt",
+              "publish_cnt",
+              "can_not_sale_cnt",
+              "sale_cnt",
+              "new_publish_cnt_day",
+              "new_publish_cnt_week",
+              "new_publish_cnt_month",
+              "new_publish_cnt_quarter"
+            ],
+            "preSql": [
+              "ALTER TABLE ads_skustatistics_listing_sku_statistics_detail DELETE WHERE dt=today()-1"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "ads_skustatistics_listing_sku_statistics_detail"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_bigdata_host%:%clickhouse_bigdata_port%/%clickhouse_bigdata_dbname%?socket_timeout=5000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 1048576
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ads_everyday_referencecode_calculate_tmp",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "string"
+              },
+              {
+                "index": "1",
+                "type": "string"
+              },
+              {
+                "index": "2",
+                "type": "string"
+              },
+              {
+                "index": "3",
+                "type": "string"
+              },
+              {
+                "index": "4",
+                "type": "long"
+              },
+              {
+                "index": "5",
+                "type": "double"
+              },
+              {
+                "index": "6",
+                "type": "string"
+              },
+              {
+                "index": "7",
+                "type": "string"
+              },
+              {
+                "index": "8",
+                "type": "double"
+              },
+              {
+                "index": "9",
+                "type": "string"
+              },
+              {
+                "index": "10",
+                "type": "string"
+              },
+              {
+                "index": "11",
+                "type": "string"
+              },
+              {
+                "index": "12",
+                "type": "string"
+              },
+              {
+                "index": "13",
+                "type": "string"
+              },
+              {
+                "index": "14",
+                "type": "string"
+              },
+              {
+                "index": "15",
+                "type": "string"
+              },
+              {
+                "index": "16",
+                "type": "double"
+              },
+              {
+                "index": "17",
+                "type": "double"
+              },
+              {
+                "index": "18",
+                "type": "string"
+              },
+              {
+                "index": "19",
+                "type": "long"
+              },
+              {
+                "index": "20",
+                "type": "long"
+              },
+              {
+                "index": "21",
+                "type": "long"
+              },
+              {
+                "index": "22",
+                "type": "long"
+              },
+              {
+                "index": "23",
+                "type": "long"
+              },
+              {
+                "index": "24",
+                "type": "long"
+              },
+              {
+                "index": "25",
+                "type": "long"
+              },
+              {
+                "index": "26",
+                "type": "long"
+              },
+              {
+                "index": "27",
+                "type": "string"
+              },
+              {
+                "index": "28",
+                "type": "string"
+              },
+              {
+                "index": "29",
+                "type": "string"
+              },
+              {
+                "index": "30",
+                "type": "string"
+              },
+              {
+                "index": "31",
+                "type": "long"
+              },
+              {
+                "index": "32",
+                "type": "string"
+              },
+              {
+                "index": "33",
+                "type": "string"
+              },
+              {
+                "index": "34",
+                "type": "string"
+              },
+              {
+                "index": "35",
+                "type": "long"
+              },
+              {
+                "index": "36",
+                "type": "long"
+              },
+              {
+                "index": "37",
+                "type": "string"
+              },
+              {
+                "index": "38",
+                "type": "long"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_bigdata_username%",
+            "password": "%clickhouse_bigdata_password%",
+            "column": [
+              "bundle",
+              "categorythirdname",
+              "brand",
+              "source",
+              "stock_systemprouct",
+              "price_systemprodct",
+              "isvalid",
+              "suppliername",
+              "freight",
+              "weight",
+              "trialstatus",
+              "trialreason",
+              "billsstatus",
+              "billserrorreason",
+              "createdatetime",
+              "trdatetime",
+              "stock_real",
+              "price_real",
+              "supplier_name",
+              "ebay_shop_cnt",
+              "ebay_listing_cnt",
+              "ebay_smart_shop_cnt",
+              "ebay_smart_listing_cnt",
+              "amazon_shop_cnt",
+              "amazon_listing_cnt",
+              "sale_order_cnt",
+              "return_order_cnt",
+              "amazon_image_remark",
+              "exist_amazon_image",
+              "max_sale_date",
+              "max_return_date",
+              "fitment_code_cnt",
+              "spilt_file",
+              "bundlestatus",
+              "prohibited_categories",
+              "min_sale_quantity",
+              "ismainpicture",
+              "before_1970",
+              "smart_amazon_listing_cnt"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "ads_amazon_everyday_bundle_calculate"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_bigdata_host%:%clickhouse_bigdata_port%/%clickhouse_bigdata_dbname%?socket_timeout=5000000"
+              }
+            ],
+            "preSql": [
+              "ALTER TABLE ads_amazon_everyday_bundle_calculate delete where dt = today()"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

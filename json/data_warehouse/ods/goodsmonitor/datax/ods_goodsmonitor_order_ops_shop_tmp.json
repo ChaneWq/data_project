@@ -1,0 +1,171 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`ShopId`",
+              "`ShopCode`",
+              "`ShopName`",
+              "`IsValid`",
+              "`OrderEarlyWarningAging`",
+              "`ShipEarlyWarningAging`",
+              "`RefundConfirmWarningAging`",
+              "`PlatformOrderTime`",
+              "`WarningTime`",
+              "`OrderSource`",
+              "`TrackingNoPush`",
+              "`ShipSynEarlyWarningAging`",
+              "`PlatformName`",
+              "`PlatformCode`",
+              "`Country`",
+              "`Note`",
+              "`CreateMan`",
+              "`ProfitAuditStatus`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`",
+              "`AccountCode`",
+              "`AccountName`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "Shop"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_goodsmonitor_order_ops_shop_tmp",
+            "fileName": "ods_goodsmonitor_order_ops_shop_tmp",
+            "writeMode": "append",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "shopid",
+                "type": "bigint"
+              },
+              {
+                "name": "shopcode",
+                "type": "string"
+              },
+              {
+                "name": "shopname",
+                "type": "string"
+              },
+              {
+                "name": "isvalid",
+                "type": "smallint"
+              },
+              {
+                "name": "orderearlywarningaging",
+                "type": "int"
+              },
+              {
+                "name": "shipearlywarningaging",
+                "type": "int"
+              },
+              {
+                "name": "refundconfirmwarningaging",
+                "type": "int"
+              },
+              {
+                "name": "platformordertime",
+                "type": "timestamp"
+              },
+              {
+                "name": "warningtime",
+                "type": "timestamp"
+              },
+              {
+                "name": "ordersource",
+                "type": "smallint"
+              },
+              {
+                "name": "trackingnopush",
+                "type": "smallint"
+              },
+              {
+                "name": "shipsynearlywarningaging",
+                "type": "int"
+              },
+              {
+                "name": "platformname",
+                "type": "string"
+              },
+              {
+                "name": "platformcode",
+                "type": "string"
+              },
+              {
+                "name": "country",
+                "type": "string"
+              },
+              {
+                "name": "note",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "profitauditstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              },
+              {
+                "name": "accountcode",
+                "type": "string"
+              },
+              {
+                "name": "accountname",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

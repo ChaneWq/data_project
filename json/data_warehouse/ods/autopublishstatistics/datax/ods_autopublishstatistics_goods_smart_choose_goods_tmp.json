@@ -1,0 +1,106 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "id",
+              "platform_id",
+              "shop_id",
+              "reference_code",
+              "part_type",
+              "pricing_flag",
+              "status",
+              "create_time",
+              "update_time",
+              "create_by",
+              "deleted_flag"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "smart_choose_goods"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_autopublishstatistics_goods_smart_choose_goods_tmp",
+            "fileName": "ods_autopublishstatistics_goods_smart_choose_goods_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "platform_id",
+                "type": "bigint"
+              },
+              {
+                "name": "shop_id",
+                "type": "bigint"
+              },
+              {
+                "name": "reference_code",
+                "type": "string"
+              },
+              {
+                "name": "part_type",
+                "type": "string"
+              },
+              {
+                "name": "pricing_flag",
+                "type": "int"
+              },
+              {
+                "name": "status",
+                "type": "int"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "create_by",
+                "type": "string"
+              },
+              {
+                "name": "deleted_flag",
+                "type": "int"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

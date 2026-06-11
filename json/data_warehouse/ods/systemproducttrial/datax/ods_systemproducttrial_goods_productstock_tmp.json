@@ -1,0 +1,121 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`ProductStockId`",
+              "`ProductId`",
+              "`SupplierCode`",
+              "`SupplierName`",
+              "`Price`",
+              "`Stock`",
+              "`Weight`",
+              "`WeightUnit`",
+              "`MinOrderQty`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "productstock"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_systemproducttrial_goods_productstock_tmp",
+            "fileName": "ods_systemproducttrial_goods_productstock_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "productstockid",
+                "type": "bigint"
+              },
+              {
+                "name": "productid",
+                "type": "bigint"
+              },
+              {
+                "name": "suppliercode",
+                "type": "string"
+              },
+              {
+                "name": "suppliername",
+                "type": "string"
+              },
+              {
+                "name": "price",
+                "type": "double"
+              },
+              {
+                "name": "stock",
+                "type": "double"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "weightunit",
+                "type": "smallint"
+              },
+              {
+                "name": "minorderqty",
+                "type": "int"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

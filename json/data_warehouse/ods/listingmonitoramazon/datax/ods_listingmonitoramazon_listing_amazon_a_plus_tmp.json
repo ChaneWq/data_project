@@ -1,0 +1,121 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "shop_id",
+              "platform_code",
+              "shop_name",
+              "a_key",
+              "product_description_name",
+              "product_description_type",
+              "asin_quantity",
+              "max_asin_quantity",
+              "modified_date",
+              "state",
+              "operate",
+              "submit_state",
+              "create_time",
+              "update_time"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "amazon_a_plus"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_listingmonitoramazon_listing_amazon_a_plus_tmp",
+            "fileName": "ods_listingmonitoramazon_listing_amazon_a_plus_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "shop_id",
+                "type": "int"
+              },
+              {
+                "name": "platform_code",
+                "type": "string"
+              },
+              {
+                "name": "shop_name",
+                "type": "string"
+              },
+              {
+                "name": "a_key",
+                "type": "string"
+              },
+              {
+                "name": "product_description_name",
+                "type": "string"
+              },
+              {
+                "name": "product_description_type",
+                "type": "string"
+              },
+              {
+                "name": "asin_quantity",
+                "type": "int"
+              },
+              {
+                "name": "max_asin_quantity",
+                "type": "int"
+              },
+              {
+                "name": "modified_date",
+                "type": "string"
+              },
+              {
+                "name": "state",
+                "type": "string"
+              },
+              {
+                "name": "operate",
+                "type": "string"
+              },
+              {
+                "name": "submit_state",
+                "type": "smallint"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

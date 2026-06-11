@@ -1,0 +1,296 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ztxt_username%",
+            "password": "%mysql_ztxt_password%",
+            "column": [
+              "`id`",
+              "`listing_choose_id`",
+              "`system_product_id`",
+              "`platform_name`",
+              "`shop_code`",
+              "`shop_name`",
+              "`sku`",
+              "`status`",
+              "`amazon_status`",
+              "`quantity`",
+              "`real_stock`",
+              "`price`",
+              "`item_type`",
+              "`item_type_name`",
+              "`item_type_path`",
+              "`title`",
+              "`brand_name`",
+              "`site`",
+              "`country`",
+              "`parent_sku`",
+              "`variation_type`",
+              "`variation_img`",
+              "`asin`",
+              "`currency`",
+              "`number_of_items`",
+              "`number_of_boxes`",
+              "`fulfillment_latency`",
+              "`marketplace_id`",
+              "`offer_type`",
+              "`product_type`",
+              "`product_id_type`",
+              "`product_id`",
+              "`manufacturer`",
+              "`part_number`",
+              "`condition_type`",
+              "`condition_note`",
+              "`warrant_description`",
+              "`list_price`",
+              "`update_delete`",
+              "`fit_type`",
+              "`search_terms`",
+              "`shelf_time`",
+              "`shelved_time`",
+              "`remake`",
+              "`delete_flag`",
+              "`create_time`",
+              "`update_time`",
+              "`create_user_id`",
+              "`update_user_id`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "listing_info_amazon"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ztxt_host%:%mysql_ztxt_port%/%mysql_ztxt_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_listingmonitoramazon_listing_listing_info_amazon_tmp",
+            "fileName": "ods_listingmonitoramazon_listing_listing_info_amazon_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "listing_choose_id",
+                "type": "bigint"
+              },
+              {
+                "name": "system_product_id",
+                "type": "bigint"
+              },
+              {
+                "name": "platform_name",
+                "type": "string"
+              },
+              {
+                "name": "shop_code",
+                "type": "string"
+              },
+              {
+                "name": "shop_name",
+                "type": "string"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              },
+              {
+                "name": "status",
+                "type": "smallint"
+              },
+              {
+                "name": "amazon_status",
+                "type": "string"
+              },
+              {
+                "name": "quantity",
+                "type": "int"
+              },
+              {
+                "name": "real_stock",
+                "type": "int"
+              },
+              {
+                "name": "price",
+                "type": "double"
+              },
+              {
+                "name": "item_type",
+                "type": "string"
+              },
+              {
+                "name": "item_type_name",
+                "type": "string"
+              },
+              {
+                "name": "item_type_path",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "brand_name",
+                "type": "string"
+              },
+              {
+                "name": "site",
+                "type": "string"
+              },
+              {
+                "name": "country",
+                "type": "string"
+              },
+              {
+                "name": "parent_sku",
+                "type": "string"
+              },
+              {
+                "name": "variation_type",
+                "type": "smallint"
+              },
+              {
+                "name": "variation_img",
+                "type": "string"
+              },
+              {
+                "name": "asin",
+                "type": "string"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "number_of_items",
+                "type": "int"
+              },
+              {
+                "name": "number_of_boxes",
+                "type": "int"
+              },
+              {
+                "name": "fulfillment_latency",
+                "type": "int"
+              },
+              {
+                "name": "marketplace_id",
+                "type": "string"
+              },
+              {
+                "name": "offer_type",
+                "type": "string"
+              },
+              {
+                "name": "product_type",
+                "type": "string"
+              },
+              {
+                "name": "product_id_type",
+                "type": "string"
+              },
+              {
+                "name": "product_id",
+                "type": "string"
+              },
+              {
+                "name": "manufacturer",
+                "type": "string"
+              },
+              {
+                "name": "part_number",
+                "type": "string"
+              },
+              {
+                "name": "condition_type",
+                "type": "string"
+              },
+              {
+                "name": "condition_note",
+                "type": "string"
+              },
+              {
+                "name": "warrant_description",
+                "type": "string"
+              },
+              {
+                "name": "list_price",
+                "type": "double"
+              },
+              {
+                "name": "update_delete",
+                "type": "string"
+              },
+              {
+                "name": "fit_type",
+                "type": "string"
+              },
+              {
+                "name": "search_terms",
+                "type": "string"
+              },
+              {
+                "name": "shelf_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "shelved_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "remake",
+                "type": "string"
+              },
+              {
+                "name": "delete_flag",
+                "type": "smallint"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "create_user_id",
+                "type": "bigint"
+              },
+              {
+                "name": "update_user_id",
+                "type": "bigint"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

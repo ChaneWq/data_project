@@ -1,0 +1,197 @@
+
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "id",
+              "platform",
+              "shop_name",
+              "shop_sku",
+              "source_shop",
+              "source_sku",
+              "parent_sku",
+              "supply_attr",
+              "bundle_components",
+              "bundle_new",
+              "product_line",
+              "brand",
+              "part_type",
+              "published_source",
+              "data_source",
+              "published_status",
+              "removal_reason",
+              "collating_batch",
+              "registrant",
+              "remark",
+              "weight",
+              "bundle_new_s",
+              "brands",
+              "part_type_s",
+              "create_time",
+              "dt",
+              "item_id",
+              "shop_id",
+              "platform_code"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "publish_listing"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_onlineinventoryupdate_listing_publish_listing_tmp",
+            "fileName": "ods_onlineinventoryupdate_listing_publish_listing_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "string"
+              },
+              {
+                "name": "platform",
+                "type": "string"
+              },
+              {
+                "name": "shop_name",
+                "type": "string"
+              },
+              {
+                "name": "shop_sku",
+                "type": "string"
+              },
+              {
+                "name": "source_shop",
+                "type": "string"
+              },
+              {
+                "name": "source_sku",
+                "type": "string"
+              },
+              {
+                "name": "parent_sku",
+                "type": "string"
+              },
+              {
+                "name": "supply_attr",
+                "type": "string"
+              },
+              {
+                "name": "bundle_components",
+                "type": "string"
+              },
+              {
+                "name": "bundle_new",
+                "type": "string"
+              },
+              {
+                "name": "product_line",
+                "type": "string"
+              },
+              {
+                "name": "brand",
+                "type": "string"
+              },
+              {
+                "name": "part_type",
+                "type": "string"
+              },
+              {
+                "name": "published_source",
+                "type": "string"
+              },
+              {
+                "name": "data_source",
+                "type": "string"
+              },
+              {
+                "name": "published_status",
+                "type": "string"
+              },
+              {
+                "name": "removal_reason",
+                "type": "string"
+              },
+              {
+                "name": "collating_batch",
+                "type": "string"
+              },
+              {
+                "name": "registrant",
+                "type": "string"
+              },
+              {
+                "name": "remark",
+                "type": "string"
+              },
+              {
+                "name": "weight",
+                "type": "string"
+              },
+              {
+                "name": "bundle_new_s",
+                "type": "string"
+              },
+              {
+                "name": "brands",
+                "type": "string"
+              },
+              {
+                "name": "part_type_s",
+                "type": "string"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "dt",
+                "type": "string"
+              },
+              {
+                "name": "item_id",
+                "type": "string"
+              },
+              {
+                "name": "shop_id",
+                "type": "int"
+              },
+              {
+                "name": "platform_code",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

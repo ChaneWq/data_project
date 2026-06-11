@@ -1,0 +1,94 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ads_data_integration_goods_vcdb_fitment_detail_tmp",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "string"
+              },
+              {
+                "index": "1",
+                "type": "string"
+              },
+              {
+                "index": "2",
+                "type": "double"
+              },
+              {
+                "index": "3",
+                "type": "string"
+              },
+              {
+                "index": "4",
+                "type": "string"
+              },
+              {
+                "index": "5",
+                "type": "string"
+              },
+              {
+                "index": "6",
+                "type": "string"
+              },
+              {
+                "index": "7",
+                "type": "string"
+              },
+              {
+                "index": "8",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_write_username%",
+            "password": "%clickhouse_gzqp_prod_write_password%",
+            "column": [
+              "reference_code",
+              "fitment_code",
+              "year",
+              "make",
+              "model",
+              "trim",
+              "engine",
+              "note",
+              "position_name"
+            ],
+            "preSql": [
+              "truncate table ads_data_integration_goods_vcdb_fitment_detail"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "ads_data_integration_goods_vcdb_fitment_detail"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_gzqp_prod_write_host%:%clickhouse_gzqp_prod_write_port%/%clickhouse_gzqp_prod_write_dbname%?socket_timeout=5000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

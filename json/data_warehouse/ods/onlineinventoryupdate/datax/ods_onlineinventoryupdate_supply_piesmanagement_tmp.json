@@ -1,0 +1,321 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`PIESManagementId`",
+              "`ParentAAIAID`",
+              "`ParentCompany`",
+              "`BrandOwnerAAIAID`",
+              "`CurrencyCode`",
+              "`TechnicalContact`",
+              "`ContactEmail`",
+              "`SubmissionType`",
+              "`HazardousMaterialCode`",
+              "`BrandAAIAID`",
+              "`BrandName`",
+              "`SubBrandAAIAID`",
+              "`SubBrandLabel`",
+              "`PartNumber`",
+              "`ACESApplications`",
+              "`ContainerType`",
+              "`AAIAProductCategoryCode`",
+              "`MinimumOrderQuantity`",
+              "`MinimumOrderQuantityUOM`",
+              "`PartTerminologyID`",
+              "`PartTerminology`",
+              "`PackageUOM`",
+              "`QuantityofEaches`",
+              "`GTIN`",
+              "`UPC`",
+              "`DimensionsUOM`",
+              "`Height`",
+              "`Width`",
+              "`LENGTH`",
+              "`WeightsUOM`",
+              "`Weight`",
+              "`MaintenanceType`",
+              "`BaseItemID`",
+              "`GTINQualifier`",
+              "`ItemQuantitySize`",
+              "`ItemUOM`",
+              "`Qualifier`",
+              "`QuantityPerApplication`",
+              "`Qty_UOM`",
+              "`ItemEffectiveDate`",
+              "`AvailableDate`",
+              "`GroupCode`",
+              "`SubGroup`",
+              "`UNSPSC`",
+              "`VMRSCode`",
+              "`FileName`",
+              "`CheckStatus`",
+              "`Reason`",
+              "`SYNCStatus`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "piesmanagement"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_onlineinventoryupdate_supply_piesmanagement_tmp",
+            "fileName": "ods_onlineinventoryupdate_supply_piesmanagement_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "piesmanagementid",
+                "type": "bigint"
+              },
+              {
+                "name": "parentaaiaid",
+                "type": "string"
+              },
+              {
+                "name": "parentcompany",
+                "type": "string"
+              },
+              {
+                "name": "brandowneraaiaid",
+                "type": "string"
+              },
+              {
+                "name": "currencycode",
+                "type": "string"
+              },
+              {
+                "name": "technicalcontact",
+                "type": "string"
+              },
+              {
+                "name": "contactemail",
+                "type": "string"
+              },
+              {
+                "name": "submissiontype",
+                "type": "string"
+              },
+              {
+                "name": "hazardousmaterialcode",
+                "type": "string"
+              },
+              {
+                "name": "brandaaiaid",
+                "type": "string"
+              },
+              {
+                "name": "brandname",
+                "type": "string"
+              },
+              {
+                "name": "subbrandaaiaid",
+                "type": "string"
+              },
+              {
+                "name": "subbrandlabel",
+                "type": "string"
+              },
+              {
+                "name": "partnumber",
+                "type": "string"
+              },
+              {
+                "name": "acesapplications",
+                "type": "string"
+              },
+              {
+                "name": "containertype",
+                "type": "string"
+              },
+              {
+                "name": "aaiaproductcategorycode",
+                "type": "string"
+              },
+              {
+                "name": "minimumorderquantity",
+                "type": "int"
+              },
+              {
+                "name": "minimumorderquantityuom",
+                "type": "string"
+              },
+              {
+                "name": "partterminologyid",
+                "type": "string"
+              },
+              {
+                "name": "partterminology",
+                "type": "string"
+              },
+              {
+                "name": "packageuom",
+                "type": "string"
+              },
+              {
+                "name": "quantityofeaches",
+                "type": "int"
+              },
+              {
+                "name": "gtin",
+                "type": "string"
+              },
+              {
+                "name": "upc",
+                "type": "string"
+              },
+              {
+                "name": "dimensionsuom",
+                "type": "string"
+              },
+              {
+                "name": "height",
+                "type": "double"
+              },
+              {
+                "name": "width",
+                "type": "double"
+              },
+              {
+                "name": "length",
+                "type": "double"
+              },
+              {
+                "name": "weightsuom",
+                "type": "string"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "maintenancetype",
+                "type": "string"
+              },
+              {
+                "name": "baseitemid",
+                "type": "string"
+              },
+              {
+                "name": "gtinqualifier",
+                "type": "string"
+              },
+              {
+                "name": "itemquantitysize",
+                "type": "double"
+              },
+              {
+                "name": "itemuom",
+                "type": "string"
+              },
+              {
+                "name": "qualifier",
+                "type": "string"
+              },
+              {
+                "name": "quantityperapplication",
+                "type": "int"
+              },
+              {
+                "name": "qty_uom",
+                "type": "string"
+              },
+              {
+                "name": "itemeffectivedate",
+                "type": "string"
+              },
+              {
+                "name": "availabledate",
+                "type": "string"
+              },
+              {
+                "name": "groupcode",
+                "type": "string"
+              },
+              {
+                "name": "subgroup",
+                "type": "string"
+              },
+              {
+                "name": "unspsc",
+                "type": "string"
+              },
+              {
+                "name": "vmrscode",
+                "type": "string"
+              },
+              {
+                "name": "filename",
+                "type": "string"
+              },
+              {
+                "name": "checkstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "reason",
+                "type": "string"
+              },
+              {
+                "name": "syncstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

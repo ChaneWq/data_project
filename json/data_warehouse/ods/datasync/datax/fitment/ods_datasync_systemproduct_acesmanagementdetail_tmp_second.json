@@ -1,0 +1,452 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`ACESManagementDetailId`",
+              "`ACESManagementId`",
+              "`EngBoreIn`",
+              "`EngBoreMetric`",
+              "`EngStrokeIn`",
+              "`EngStrokeMetric`",
+              "`EngineDesignationId`",
+              "`EngineDesignationName`",
+              "`EngineVINId`",
+              "`EngineVINName`",
+              "`EngineMfrId`",
+              "`EngineMfrName`",
+              "`ValvesId`",
+              "`ValvesPerEngine`",
+              "`IgnitionSystemTypeId`",
+              "`IgnitionSystemTypeName`",
+              "`FuelDeliveryTypeId`",
+              "`FuelDeliveryTypeName`",
+              "`FuelDeliverySubTypeId`",
+              "`FuelDeliverySubTypeName`",
+              "`FuelSystemControlTypeId`",
+              "`FuelSystemControlTypeName`",
+              "`FuelSystemDesignId`",
+              "`FuelSystemDesignName`",
+              "`PowerOutputId`",
+              "`HorsePower`",
+              "`KilowattPower`",
+              "`EngineVersionId`",
+              "`EngineVersion`",
+              "`BedLengthId`",
+              "`BedLengthMetric`",
+              "`BedLength`",
+              "`BedTypeId`",
+              "`BedTypeName`",
+              "`BrakeABSId`",
+              "`BrakeABSName`",
+              "`BrakeSystemId`",
+              "`BrakeSystemName`",
+              "`RearBrakeTypeId`",
+              "`RearBrakeTypeName`",
+              "`FrontBrakeTypeId`",
+              "`FrontBrakeTypeName`",
+              "`TransmissionMfrCodeId`",
+              "`TransmissionMfrCode`",
+              "`TransmissionElecControlledId`",
+              "`ElecControlled`",
+              "`TransmissionMfrId`",
+              "`TransmissionMfrName`",
+              "`TransmissionTypeId`",
+              "`TransmissionTypeName`",
+              "`TransmissionControlTypeId`",
+              "`TransmissionControlTypeName`",
+              "`TransmissionNumSpeedsId`",
+              "`TransmissionNumSpeeds`",
+              "`MfrBodyCodeId`",
+              "`FrontSpringTypeId`",
+              "`MfrBodyCodeName`",
+              "`FrontSpringTypeName`",
+              "`RearSpringTypeId`",
+              "`RearSpringName`",
+              "`SteeringTypeId`",
+              "`SteeringTypeName`",
+              "`SteeringSystemId`",
+              "`SteeringSystemName`",
+              "`WheelbaseId`",
+              "`WheelBase`",
+              "`WheelBaseMetric`",
+              "`MfrLabel`",
+              "`ACESVerifyState`",
+              "`ACESVerifyInfo`",
+              "`ACESStatus`",
+              "`BadReason`",
+              "`VerifyVersion`",
+              "`Note`",
+              "`FileName`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "where": "ACESManagementDetailId>96646537",
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "acesmanagementdetail"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_datasync_systemproduct_acesmanagementdetail_tmp",
+            "fileName": "ods_datasync_systemproduct_acesmanagementdetail_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "acesmanagementdetailid",
+                "type": "bigint"
+              },
+              {
+                "name": "acesmanagementid",
+                "type": "bigint"
+              },
+              {
+                "name": "engborein",
+                "type": "string"
+              },
+              {
+                "name": "engboremetric",
+                "type": "string"
+              },
+              {
+                "name": "engstrokein",
+                "type": "string"
+              },
+              {
+                "name": "engstrokemetric",
+                "type": "string"
+              },
+              {
+                "name": "enginedesignationid",
+                "type": "bigint"
+              },
+              {
+                "name": "enginedesignationname",
+                "type": "string"
+              },
+              {
+                "name": "enginevinid",
+                "type": "bigint"
+              },
+              {
+                "name": "enginevinname",
+                "type": "string"
+              },
+              {
+                "name": "enginemfrid",
+                "type": "bigint"
+              },
+              {
+                "name": "enginemfrname",
+                "type": "string"
+              },
+              {
+                "name": "valvesid",
+                "type": "bigint"
+              },
+              {
+                "name": "valvesperengine",
+                "type": "string"
+              },
+              {
+                "name": "ignitionsystemtypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "ignitionsystemtypename",
+                "type": "string"
+              },
+              {
+                "name": "fueldeliverytypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "fueldeliverytypename",
+                "type": "string"
+              },
+              {
+                "name": "fueldeliverysubtypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "fueldeliverysubtypename",
+                "type": "string"
+              },
+              {
+                "name": "fuelsystemcontroltypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "fuelsystemcontroltypename",
+                "type": "string"
+              },
+              {
+                "name": "fuelsystemdesignid",
+                "type": "bigint"
+              },
+              {
+                "name": "fuelsystemdesignname",
+                "type": "string"
+              },
+              {
+                "name": "poweroutputid",
+                "type": "bigint"
+              },
+              {
+                "name": "horsepower",
+                "type": "string"
+              },
+              {
+                "name": "kilowattpower",
+                "type": "string"
+              },
+              {
+                "name": "engineversionid",
+                "type": "bigint"
+              },
+              {
+                "name": "engineversion",
+                "type": "string"
+              },
+              {
+                "name": "bedlengthid",
+                "type": "bigint"
+              },
+              {
+                "name": "bedlengthmetric",
+                "type": "string"
+              },
+              {
+                "name": "bedlength",
+                "type": "string"
+              },
+              {
+                "name": "bedtypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "bedtypename",
+                "type": "string"
+              },
+              {
+                "name": "brakeabsid",
+                "type": "bigint"
+              },
+              {
+                "name": "brakeabsname",
+                "type": "string"
+              },
+              {
+                "name": "brakesystemid",
+                "type": "bigint"
+              },
+              {
+                "name": "brakesystemname",
+                "type": "string"
+              },
+              {
+                "name": "rearbraketypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "rearbraketypename",
+                "type": "string"
+              },
+              {
+                "name": "frontbraketypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "frontbraketypename",
+                "type": "string"
+              },
+              {
+                "name": "transmissionmfrcodeid",
+                "type": "bigint"
+              },
+              {
+                "name": "transmissionmfrcode",
+                "type": "string"
+              },
+              {
+                "name": "transmissioneleccontrolledid",
+                "type": "bigint"
+              },
+              {
+                "name": "eleccontrolled",
+                "type": "string"
+              },
+              {
+                "name": "transmissionmfrid",
+                "type": "bigint"
+              },
+              {
+                "name": "transmissionmfrname",
+                "type": "string"
+              },
+              {
+                "name": "transmissiontypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "transmissiontypename",
+                "type": "string"
+              },
+              {
+                "name": "transmissioncontroltypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "transmissioncontroltypename",
+                "type": "string"
+              },
+              {
+                "name": "transmissionnumspeedsid",
+                "type": "bigint"
+              },
+              {
+                "name": "transmissionnumspeeds",
+                "type": "string"
+              },
+              {
+                "name": "mfrbodycodeid",
+                "type": "bigint"
+              },
+              {
+                "name": "frontspringtypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "mfrbodycodename",
+                "type": "string"
+              },
+              {
+                "name": "frontspringtypename",
+                "type": "string"
+              },
+              {
+                "name": "rearspringtypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "rearspringname",
+                "type": "string"
+              },
+              {
+                "name": "steeringtypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "steeringtypename",
+                "type": "string"
+              },
+              {
+                "name": "steeringsystemid",
+                "type": "bigint"
+              },
+              {
+                "name": "steeringsystemname",
+                "type": "string"
+              },
+              {
+                "name": "wheelbaseid",
+                "type": "bigint"
+              },
+              {
+                "name": "wheelbase",
+                "type": "string"
+              },
+              {
+                "name": "wheelbasemetric",
+                "type": "string"
+              },
+              {
+                "name": "mfrlabel",
+                "type": "string"
+              },
+              {
+                "name": "acesverifystate",
+                "type": "smallint"
+              },
+              {
+                "name": "acesverifyinfo",
+                "type": "string"
+              },
+              {
+                "name": "acesstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "badreason",
+                "type": "string"
+              },
+              {
+                "name": "verifyversion",
+                "type": "string"
+              },
+              {
+                "name": "note",
+                "type": "string"
+              },
+              {
+                "name": "filename",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

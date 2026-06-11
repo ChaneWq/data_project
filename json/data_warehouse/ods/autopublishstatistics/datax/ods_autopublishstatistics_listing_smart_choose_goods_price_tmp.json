@@ -1,0 +1,111 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "id",
+              "smart_choose_goods_id",
+              "sku",
+              "price",
+              "prohibited_label",
+              "high_return_rate_label",
+              "freight",
+              "create_time",
+              "update_time",
+              "create_user_id",
+              "update_user_id",
+              "deleted_flag"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "smart_choose_goods_price"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_autopublishstatistics_listing_smart_choose_goods_price_tmp",
+            "fileName": "ods_autopublishstatistics_listing_smart_choose_goods_price_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "smart_choose_goods_id",
+                "type": "bigint"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              },
+              {
+                "name": "price",
+                "type": "double"
+              },
+              {
+                "name": "prohibited_label",
+                "type": "string"
+              },
+              {
+                "name": "high_return_rate_label",
+                "type": "string"
+              },
+              {
+                "name": "freight",
+                "type": "double"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "create_user_id",
+                "type": "bigint"
+              },
+              {
+                "name": "update_user_id",
+                "type": "bigint"
+              },
+              {
+                "name": "deleted_flag",
+                "type": "smallint"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

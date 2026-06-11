@@ -1,0 +1,96 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ztxt_username%",
+            "password": "%mysql_ztxt_password%",
+            "column": [
+              "`id`",
+              "`node_id`",
+              "`node_path`",
+              "`query`",
+              "`item_type`",
+              "`create_user_id`",
+              "`update_user_id`",
+              "`create_time`",
+              "`update_time`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "t_platform_category_amazon"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ztxt_host%:%mysql_ztxt_port%/%mysql_ztxt_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_listingmonitoramazon_listing_t_platform_category_amazon_tmp",
+            "fileName": "ods_listingmonitoramazon_listing_t_platform_category_amazon_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "node_id",
+                "type": "string"
+              },
+              {
+                "name": "node_path",
+                "type": "string"
+              },
+              {
+                "name": "query",
+                "type": "string"
+              },
+              {
+                "name": "item_type",
+                "type": "string"
+              },
+              {
+                "name": "create_user_id",
+                "type": "int"
+              },
+              {
+                "name": "update_user_id",
+                "type": "int"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

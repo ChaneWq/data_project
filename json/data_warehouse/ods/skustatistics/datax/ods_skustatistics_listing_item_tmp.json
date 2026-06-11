@@ -1,0 +1,486 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "sqlserverreader",
+          "parameter": {
+            "username": "%sqlserver_ebaykd_username%",
+            "password": "%sqlserver_ebaykd_password%",
+            "column": [
+              "[IId]",
+              "[ItemNo]",
+              "[ItemType]",
+              "[ItemStatus]",
+              "[PlatformAccountCode]",
+              "[PlatformAccountName]",
+              "[SiteCode]",
+              "[SiteLocationCode]",
+              "[SiteLocationName]",
+              "[SimpleCode]",
+              "[AccountWatermarkId]",
+              "[AccountSiteSettingId]",
+              "[PCAccountSiteTemplateId]",
+              "[MobileAccountSiteTemplateId]",
+              "[PaymentAccountSettingId]",
+              "[PayPalEmailAddress]",
+              "[Currency]",
+              "[PrimaryCategoryId]",
+              "[SecondaryCategoryId]",
+              "[StoreCategoryID]",
+              "[StoreCategory2ID]",
+              "[Title]",
+              "[TitleUUID]",
+              "[SubTitle]",
+              "[ConditionID]",
+              "[ConditionDescription]",
+              "[AutoPay]",
+              "[Location]",
+              "[Country]",
+              "[PostalCode]",
+              "[PictureDetailsGalleryType]",
+              "[ListingDuration]",
+              "[SKUs]",
+              "[GoodsCodes]",
+              "[GoodsRelationNos]",
+              "[GoodsCosts]",
+              "[StartPrice]",
+              "[ShippingServiceCost]",
+              "[Quantity]",
+              "[OnQuantity]",
+              "[PackQuantity]",
+              "[QuantitySold]",
+              "[SamePriceDay]",
+              "[NotSoldDay]",
+              "[LastSoldDateTime]",
+              "[PromotionalPrice]",
+              "[ReservationDateTime]",
+              "[SyncStatus]",
+              "[SyncErrorMessage]",
+              "[SyncDateTime]",
+              "[IsAutoReplenishment]",
+              "[IsActualAutoReplenishment]",
+              "[ReplenishmentDateTime]",
+              "[ReplenishmentStatus]",
+              "[ReplenishmentErrorMessage]",
+              "[IsStockSync]",
+              "[StockSyncDateTime]",
+              "[StockSyncStatus]",
+              "[StockSyncErrorMessage]",
+              "[ItemId]",
+              "[StartTime]",
+              "[EndTime]",
+              "[ExpireTime]",
+              "[GetDateTime]",
+              "[IsPromotional]",
+              "[PromotionalStartTime]",
+              "[PromotionalEndTime]",
+              "[BestOfferEnabled]",
+              "[IsOffer]",
+              "[IsDelete]",
+              "[IsTranslateListing]",
+              "[IsDDPromotion]",
+              "[IsAutoGenerate]",
+              "[FItemNo]",
+              "[IsLotSize]",
+              "[LotSize]",
+              "[UseTaxTable]",
+              "[InternalRemarks]",
+              "[CreateMan]",
+              "[CreateManName]",
+              "[CreateDateTime]",
+              "[TrMan]",
+              "[TrManName]",
+              "[TrDateTime]",
+              "[TrVersion]",
+              "[OriginaItemId]",
+              "[PublishedDescribe]"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "dbo.Item"
+                ],
+                "jdbcUrl": [
+                  "jdbc:sqlserver://%sqlserver_ebaykd_host%:%sqlserver_ebaykd_port%;database=%sqlserver_ebaykd_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://10.1.3.41:8020",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_skustatistics_listing_item_tmp",
+            "fileName": "ods_skustatistics_listing_item_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "iid",
+                "type": "bigint"
+              },
+              {
+                "name": "itemno",
+                "type": "string"
+              },
+              {
+                "name": "itemtype",
+                "type": "smallint"
+              },
+              {
+                "name": "itemstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "platformaccountcode",
+                "type": "string"
+              },
+              {
+                "name": "platformaccountname",
+                "type": "string"
+              },
+              {
+                "name": "sitecode",
+                "type": "string"
+              },
+              {
+                "name": "sitelocationcode",
+                "type": "string"
+              },
+              {
+                "name": "sitelocationname",
+                "type": "string"
+              },
+              {
+                "name": "simplecode",
+                "type": "string"
+              },
+              {
+                "name": "accountwatermarkid",
+                "type": "bigint"
+              },
+              {
+                "name": "accountsitesettingid",
+                "type": "bigint"
+              },
+              {
+                "name": "pcaccountsitetemplateid",
+                "type": "bigint"
+              },
+              {
+                "name": "mobileaccountsitetemplateid",
+                "type": "bigint"
+              },
+              {
+                "name": "paymentaccountsettingid",
+                "type": "bigint"
+              },
+              {
+                "name": "paypalemailaddress",
+                "type": "string"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "primarycategoryid",
+                "type": "string"
+              },
+              {
+                "name": "secondarycategoryid",
+                "type": "string"
+              },
+              {
+                "name": "storecategoryid",
+                "type": "string"
+              },
+              {
+                "name": "storecategory2id",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "titleuuid",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "type": "string"
+              },
+              {
+                "name": "conditionid",
+                "type": "int"
+              },
+              {
+                "name": "conditiondescription",
+                "type": "string"
+              },
+              {
+                "name": "autopay",
+                "type": "string"
+              },
+              {
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "name": "country",
+                "type": "string"
+              },
+              {
+                "name": "postalcode",
+                "type": "string"
+              },
+              {
+                "name": "picturedetailsgallerytype",
+                "type": "smallint"
+              },
+              {
+                "name": "listingduration",
+                "type": "string"
+              },
+              {
+                "name": "skus",
+                "type": "string"
+              },
+              {
+                "name": "goodscodes",
+                "type": "string"
+              },
+              {
+                "name": "goodsrelationnos",
+                "type": "string"
+              },
+              {
+                "name": "goodscosts",
+                "type": "double"
+              },
+              {
+                "name": "startprice",
+                "type": "double"
+              },
+              {
+                "name": "shippingservicecost",
+                "type": "double"
+              },
+              {
+                "name": "quantity",
+                "type": "int"
+              },
+              {
+                "name": "onquantity",
+                "type": "int"
+              },
+              {
+                "name": "packquantity",
+                "type": "int"
+              },
+              {
+                "name": "quantitysold",
+                "type": "int"
+              },
+              {
+                "name": "samepriceday",
+                "type": "int"
+              },
+              {
+                "name": "notsoldday",
+                "type": "int"
+              },
+              {
+                "name": "lastsolddatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "promotionalprice",
+                "type": "double"
+              },
+              {
+                "name": "reservationdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "syncstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "syncerrormessage",
+                "type": "string"
+              },
+              {
+                "name": "syncdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "isautoreplenishment",
+                "type": "smallint"
+              },
+              {
+                "name": "isactualautoreplenishment",
+                "type": "smallint"
+              },
+              {
+                "name": "replenishmentdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "replenishmentstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "replenishmenterrormessage",
+                "type": "string"
+              },
+              {
+                "name": "isstocksync",
+                "type": "smallint"
+              },
+              {
+                "name": "stocksyncdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "stocksyncstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "stocksyncerrormessage",
+                "type": "string"
+              },
+              {
+                "name": "itemid",
+                "type": "string"
+              },
+              {
+                "name": "starttime",
+                "type": "timestamp"
+              },
+              {
+                "name": "endtime",
+                "type": "timestamp"
+              },
+              {
+                "name": "expiretime",
+                "type": "timestamp"
+              },
+              {
+                "name": "getdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "ispromotional",
+                "type": "smallint"
+              },
+              {
+                "name": "promotionalstarttime",
+                "type": "timestamp"
+              },
+              {
+                "name": "promotionalendtime",
+                "type": "timestamp"
+              },
+              {
+                "name": "bestofferenabled",
+                "type": "smallint"
+              },
+              {
+                "name": "isoffer",
+                "type": "smallint"
+              },
+              {
+                "name": "isdelete",
+                "type": "smallint"
+              },
+              {
+                "name": "istranslatelisting",
+                "type": "smallint"
+              },
+              {
+                "name": "isddpromotion",
+                "type": "smallint"
+              },
+              {
+                "name": "isautogenerate",
+                "type": "smallint"
+              },
+              {
+                "name": "fitemno",
+                "type": "string"
+              },
+              {
+                "name": "islotsize",
+                "type": "smallint"
+              },
+              {
+                "name": "lotsize",
+                "type": "int"
+              },
+              {
+                "name": "usetaxtable",
+                "type": "smallint"
+              },
+              {
+                "name": "internalremarks",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createmanname",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trmanname",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "string"
+              },
+              {
+                "name": "originaitemid",
+                "type": "string"
+              },
+              {
+                "name": "publisheddescribe",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

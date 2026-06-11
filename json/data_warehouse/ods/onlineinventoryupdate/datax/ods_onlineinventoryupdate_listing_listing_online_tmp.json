@@ -1,0 +1,127 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "id",
+              "dt",
+              "platform",
+              "platform_code",
+              "shop_name",
+              "sku",
+              "item_id",
+              "quantity",
+              "sold_quantity",
+              "price",
+              "create_time",
+              "create_by",
+              "insert_no",
+              "publish_time",
+              "shop_id"
+            ],
+            "where": "dt=toString(today())",
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "listing_online"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_onlineinventoryupdate_listing_listing_online_tmp",
+            "fileName": "ods_onlineinventoryupdate_listing_listing_online_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "string"
+              },
+              {
+                "name": "dt",
+                "type": "string"
+              },
+              {
+                "name": "platform",
+                "type": "string"
+              },
+              {
+                "name": "platform_code",
+                "type": "string"
+              },
+              {
+                "name": "shop_name",
+                "type": "string"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              },
+              {
+                "name": "item_id",
+                "type": "string"
+              },
+              {
+                "name": "quantity",
+                "type": "int"
+              },
+              {
+                "name": "sold_quantity",
+                "type": "int"
+              },
+              {
+                "name": "price",
+                "type": "double"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "create_by",
+                "type": "string"
+              },
+              {
+                "name": "insert_no",
+                "type": "int"
+              },
+              {
+                "name": "publish_time",
+                "type": "string"
+              },
+              {
+                "name": "shop_id",
+                "type": "int"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

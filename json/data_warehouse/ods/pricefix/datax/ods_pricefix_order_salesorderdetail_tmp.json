@@ -1,0 +1,296 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`SalesOrderDetailId`",
+              "`SalesOrderId`",
+              "`GoodsCode`",
+              "`LCGoodsCode`",
+              "`LineCode`",
+              "`PartNumber`",
+              "`ReferenceSKU`",
+              "`ClientSKU`",
+              "`SalesQty`",
+              "`DismantleQty`",
+              "`SurplusSalesQty`",
+              "`SalesPrice`",
+              "`Core`",
+              "`Freight`",
+              "`TaxesFees`",
+              "`Currency`",
+              "`GuadanCode`",
+              "`ItemID`",
+              "`SellerSKU`",
+              "`ReferenceGroupSKU`",
+              "`GroupClientSKU`",
+              "`GroupSKUQty`",
+              "`GroupClientPrice`",
+              "`IsInvoice`",
+              "`CostCurrency`",
+              "`SysCostPrice`",
+              "`CurrencyRate`",
+              "`ProductLenght`",
+              "`ProductWidth`",
+              "`ProductHeight`",
+              "`ExcessiveWeight`",
+              "`ShipWeight`",
+              "`Wey`",
+              "`NetWeight`",
+              "`Remark`",
+              "`EBayTransactionID`",
+              "`ASIN`",
+              "`PartNo`",
+              "`OriginalPartNo`",
+              "`MasterLC`",
+              "`Brand`",
+              "`RelationNo`",
+              "`ProductSku`",
+              "`CreateMan`",
+              "`Title`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "SalesOrderDetail"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_pricefix_order_salesorderdetail_tmp",
+            "fileName": "ods_pricefix_order_salesorderdetail_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "salesorderdetailid",
+                "type": "bigint"
+              },
+              {
+                "name": "salesorderid",
+                "type": "bigint"
+              },
+              {
+                "name": "goodscode",
+                "type": "string"
+              },
+              {
+                "name": "lcgoodscode",
+                "type": "string"
+              },
+              {
+                "name": "linecode",
+                "type": "string"
+              },
+              {
+                "name": "partnumber",
+                "type": "string"
+              },
+              {
+                "name": "referencesku",
+                "type": "string"
+              },
+              {
+                "name": "clientsku",
+                "type": "string"
+              },
+              {
+                "name": "salesqty",
+                "type": "int"
+              },
+              {
+                "name": "dismantleqty",
+                "type": "int"
+              },
+              {
+                "name": "surplussalesqty",
+                "type": "int"
+              },
+              {
+                "name": "salesprice",
+                "type": "double"
+              },
+              {
+                "name": "core",
+                "type": "double"
+              },
+              {
+                "name": "freight",
+                "type": "double"
+              },
+              {
+                "name": "taxesfees",
+                "type": "double"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "guadancode",
+                "type": "string"
+              },
+              {
+                "name": "itemid",
+                "type": "string"
+              },
+              {
+                "name": "sellersku",
+                "type": "string"
+              },
+              {
+                "name": "referencegroupsku",
+                "type": "string"
+              },
+              {
+                "name": "groupclientsku",
+                "type": "string"
+              },
+              {
+                "name": "groupskuqty",
+                "type": "int"
+              },
+              {
+                "name": "groupclientprice",
+                "type": "double"
+              },
+              {
+                "name": "isinvoice",
+                "type": "smallint"
+              },
+              {
+                "name": "costcurrency",
+                "type": "string"
+              },
+              {
+                "name": "syscostprice",
+                "type": "double"
+              },
+              {
+                "name": "currencyrate",
+                "type": "double"
+              },
+              {
+                "name": "productlenght",
+                "type": "double"
+              },
+              {
+                "name": "productwidth",
+                "type": "double"
+              },
+              {
+                "name": "productheight",
+                "type": "double"
+              },
+              {
+                "name": "excessiveweight",
+                "type": "double"
+              },
+              {
+                "name": "shipweight",
+                "type": "double"
+              },
+              {
+                "name": "wey",
+                "type": "smallint"
+              },
+              {
+                "name": "netweight",
+                "type": "double"
+              },
+              {
+                "name": "remark",
+                "type": "string"
+              },
+              {
+                "name": "ebaytransactionid",
+                "type": "string"
+              },
+              {
+                "name": "asin",
+                "type": "string"
+              },
+              {
+                "name": "partno",
+                "type": "string"
+              },
+              {
+                "name": "originalpartno",
+                "type": "string"
+              },
+              {
+                "name": "masterlc",
+                "type": "string"
+              },
+              {
+                "name": "brand",
+                "type": "string"
+              },
+              {
+                "name": "relationno",
+                "type": "string"
+              },
+              {
+                "name": "productsku",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

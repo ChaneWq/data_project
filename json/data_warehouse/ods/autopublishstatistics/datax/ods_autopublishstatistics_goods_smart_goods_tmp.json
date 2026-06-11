@@ -1,0 +1,346 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "id",
+              "SmartChooseGoodsId",
+              "PlatformId",
+              "ShopId",
+              "ebayAccount",
+              "SystemProductId",
+              "SystemCategoryFirstId",
+              "SystemCategorySecondId",
+              "SystemCategoryThirdId",
+              "Source",
+              "referenceCode",
+              "sku",
+              "title",
+              "subTitle",
+              "brandId",
+              "brand",
+              "partType",
+              "description",
+              "shortDescription",
+              "currency",
+              "price",
+              "supply_price",
+              "freight",
+              "totalCost",
+              "ProfitType",
+              "ProfitMargin",
+              "PlatformRate",
+              "inventory",
+              "Length",
+              "Height",
+              "Width",
+              "weight",
+              "SizeUnit",
+              "WeightUnit",
+              "PublishedStatus",
+              "BillsStatus",
+              "ImgStatus",
+              "UpdateImgType",
+              "ItemId",
+              "item_url",
+              "PositionContent",
+              "Qty",
+              "PackageIncluded",
+              "PublishedType",
+              "PublishedDescribe",
+              "PublishedDateTime",
+              "LowerShelfDateTime",
+              "PushStatus",
+              "PushMan",
+              "PushDateTime",
+              "note",
+              "CreateMan",
+              "CreateDateTime",
+              "TrMan",
+              "TrDateTime",
+              "TrVersion",
+              "status",
+              "errorCode",
+              "ErrorReason"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "smart_goods"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_autopublishstatistics_goods_smart_goods_tmp",
+            "fileName": "ods_autopublishstatistics_goods_smart_goods_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "smartchoosegoodsid",
+                "type": "bigint"
+              },
+              {
+                "name": "platformid",
+                "type": "bigint"
+              },
+              {
+                "name": "shopid",
+                "type": "bigint"
+              },
+              {
+                "name": "ebayaccount",
+                "type": "string"
+              },
+              {
+                "name": "systemproductid",
+                "type": "bigint"
+              },
+              {
+                "name": "systemcategoryfirstid",
+                "type": "bigint"
+              },
+              {
+                "name": "systemcategorysecondid",
+                "type": "bigint"
+              },
+              {
+                "name": "systemcategorythirdid",
+                "type": "bigint"
+              },
+              {
+                "name": "source",
+                "type": "smallint"
+              },
+              {
+                "name": "referencecode",
+                "type": "string"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "type": "string"
+              },
+              {
+                "name": "brandid",
+                "type": "string"
+              },
+              {
+                "name": "brand",
+                "type": "string"
+              },
+              {
+                "name": "parttype",
+                "type": "string"
+              },
+              {
+                "name": "description",
+                "type": "string"
+              },
+              {
+                "name": "shortdescription",
+                "type": "string"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "price",
+                "type": "double"
+              },
+              {
+                "name": "supply_price",
+                "type": "double"
+              },
+              {
+                "name": "freight",
+                "type": "double"
+              },
+              {
+                "name": "totalcost",
+                "type": "double"
+              },
+              {
+                "name": "profittype",
+                "type": "smallint"
+              },
+              {
+                "name": "profitmargin",
+                "type": "double"
+              },
+              {
+                "name": "platformrate",
+                "type": "double"
+              },
+              {
+                "name": "inventory",
+                "type": "bigint"
+              },
+              {
+                "name": "length",
+                "type": "double"
+              },
+              {
+                "name": "height",
+                "type": "double"
+              },
+              {
+                "name": "width",
+                "type": "double"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "sizeunit",
+                "type": "smallint"
+              },
+              {
+                "name": "weightunit",
+                "type": "smallint"
+              },
+              {
+                "name": "publishedstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "billsstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "imgstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "updateimgtype",
+                "type": "smallint"
+              },
+              {
+                "name": "itemid",
+                "type": "string"
+              },
+              {
+                "name": "item_url",
+                "type": "string"
+              },
+              {
+                "name": "positioncontent",
+                "type": "string"
+              },
+              {
+                "name": "qty",
+                "type": "bigint"
+              },
+              {
+                "name": "packageincluded",
+                "type": "string"
+              },
+              {
+                "name": "publishedtype",
+                "type": "smallint"
+              },
+              {
+                "name": "publisheddescribe",
+                "type": "string"
+              },
+              {
+                "name": "publisheddatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "lowershelfdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "pushstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "pushman",
+                "type": "string"
+              },
+              {
+                "name": "pushdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "note",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              },
+              {
+                "name": "status",
+                "type": "smallint"
+              },
+              {
+                "name": "errorcode",
+                "type": "smallint"
+              },
+              {
+                "name": "errorreason",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

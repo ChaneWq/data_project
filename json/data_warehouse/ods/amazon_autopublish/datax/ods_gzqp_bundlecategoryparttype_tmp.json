@@ -1,0 +1,91 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column":[
+              "BundleCategoryPartTypeId",
+              "BundleCategoryId",
+              "CategoryThirdId",
+              "CreateMan",
+              "CreateDateTime",
+              "TrMan",
+              "TrDateTime",
+              "TrVersion"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "bundlecategoryparttype"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_dbqp_bundlecategoryparttype_tmp",
+            "fileName": "ods_dbqp_bundlecategoryparttype_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "BundleCategoryPartTypeId",
+                "type": "bigint"
+              },
+              {
+                "name": "BundleCategoryId",
+                "type": "string"
+              },
+              {
+                "name": "CategoryThirdId",
+                "type": "bigint"
+              },
+              {
+                "name": "CreateMan",
+                "type": "string"
+              },
+              {
+                "name": "CreateDateTime",
+                "type": "timestamp"
+              },
+              {
+                "name": "TrMan",
+                "type": "string"
+              },
+              {
+                "name": "TrDateTime",
+                "type": "timestamp"
+              },
+              {
+                "name": "TrVersion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

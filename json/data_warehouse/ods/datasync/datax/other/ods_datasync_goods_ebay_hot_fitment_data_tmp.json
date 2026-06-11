@@ -1,0 +1,106 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 1048576
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "site",
+              "make",
+              "model",
+              "year",
+              "ebay_category_id",
+              "ebay_category_name",
+              "market_competition",
+              "seller_coverage",
+              "seller_sales",
+              "seller_market_share",
+              "market_demand_ranking"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "ebay_hot_fitment_data"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_datasync_goods_ebay_hot_fitment_data_tmp",
+            "fileName": "ods_datasync_goods_ebay_hot_fitment_data_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "site",
+                "type": "string"
+              },
+              {
+                "name": "make",
+                "type": "string"
+              },
+              {
+                "name": "model",
+                "type": "string"
+              },
+              {
+                "name": "year",
+                "type": "int"
+              },
+              {
+                "name": "ebay_category_id",
+                "type": "int"
+              },
+              {
+                "name": "ebay_category_name",
+                "type": "string"
+              },
+              {
+                "name": "market_competition",
+                "type": "string"
+              },
+              {
+                "name": "seller_coverage",
+                "type": "string"
+              },
+              {
+                "name": "seller_sales",
+                "type": "string"
+              },
+              {
+                "name": "seller_market_share",
+                "type": "string"
+              },
+              {
+                "name": "market_demand_ranking",
+                "type": "int"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

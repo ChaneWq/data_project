@@ -1,0 +1,146 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ztxt_username%",
+            "password": "%mysql_ztxt_password%",
+            "column": [
+              "`record_id`",
+              "`platform_shop_id`",
+              "`shop_name`",
+              "`sku`",
+              "`user_id`",
+              "`user_name`",
+              "`file_name`",
+              "`feed_id`",
+              "`sku_status`",
+              "`sku_processed`",
+              "`sku_successful`",
+              "`sku_successful_percentage`",
+              "`sku_error`",
+              "`sku_error_percentage`",
+              "`sku_warning`",
+              "`sku_warning_percentage`",
+              "`upload_time`",
+              "`update_time`",
+              "`create_time`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "amazon_fitment_record"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ztxt_host%:%mysql_ztxt_port%/%mysql_ztxt_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_listingmonitoramazon_listing_amazon_fitment_record_tmp",
+            "fileName": "ods_listingmonitoramazon_listing_amazon_fitment_record_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "record_id",
+                "type": "bigint"
+              },
+              {
+                "name": "platform_shop_id",
+                "type": "bigint"
+              },
+              {
+                "name": "shop_name",
+                "type": "string"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              },
+              {
+                "name": "user_id",
+                "type": "bigint"
+              },
+              {
+                "name": "user_name",
+                "type": "string"
+              },
+              {
+                "name": "file_name",
+                "type": "string"
+              },
+              {
+                "name": "feed_id",
+                "type": "string"
+              },
+              {
+                "name": "sku_status",
+                "type": "tinyint"
+              },
+              {
+                "name": "sku_processed",
+                "type": "int"
+              },
+              {
+                "name": "sku_successful",
+                "type": "int"
+              },
+              {
+                "name": "sku_successful_percentage",
+                "type": "string"
+              },
+              {
+                "name": "sku_error",
+                "type": "int"
+              },
+              {
+                "name": "sku_error_percentage",
+                "type": "string"
+              },
+              {
+                "name": "sku_warning",
+                "type": "int"
+              },
+              {
+                "name": "sku_warning_percentage",
+                "type": "string"
+              },
+              {
+                "name": "upload_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

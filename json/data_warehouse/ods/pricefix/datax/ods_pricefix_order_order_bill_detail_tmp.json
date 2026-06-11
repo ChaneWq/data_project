@@ -1,0 +1,191 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "client_ordercode",
+              "shop_name",
+              "sku",
+              "sku_cnt",
+              "sale_cnt",
+              "supply_name",
+              "sale_date",
+              "refund_date",
+              "order_total_price",
+              "sell_fee",
+              "inter_fee",
+              "pls_adv_fee",
+              "publish_fee",
+              "good_cost",
+              "freight_cost",
+              "refund_price",
+              "refund_return_price",
+              "publish_return",
+              "good_cost_return",
+              "wrong_good_cost",
+              "wrong_freight_cost",
+              "extract_price",
+              "extract_refund",
+              "return_date",
+              "wrong_date",
+              "extract_price_date",
+              "extract_refund_date",
+              "return_reason"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "ods_pricefix_order_order_bill_detail"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_pricefix_order_order_bill_detail_tmp",
+            "fileName": "ods_pricefix_order_order_bill_detail_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "client_ordercode",
+                "type": "string"
+              },
+              {
+                "name": "shop_name",
+                "type": "string"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              },
+              {
+                "name": "sku_cnt",
+                "type": "int"
+              },
+              {
+                "name": "sale_cnt",
+                "type": "int"
+              },
+              {
+                "name": "supply_name",
+                "type": "string"
+              },
+              {
+                "name": "sale_date",
+                "type": "string"
+              },
+              {
+                "name": "refund_date",
+                "type": "string"
+              },
+              {
+                "name": "order_total_price",
+                "type": "double"
+              },
+              {
+                "name": "sell_fee",
+                "type": "double"
+              },
+              {
+                "name": "inter_fee",
+                "type": "double"
+              },
+              {
+                "name": "pls_adv_fee",
+                "type": "double"
+              },
+              {
+                "name": "publish_fee",
+                "type": "double"
+              },
+              {
+                "name": "good_cost",
+                "type": "double"
+              },
+              {
+                "name": "freight_cost",
+                "type": "double"
+              },
+              {
+                "name": "refund_price",
+                "type": "double"
+              },
+              {
+                "name": "refund_return_price",
+                "type": "double"
+              },
+              {
+                "name": "publish_return",
+                "type": "double"
+              },
+              {
+                "name": "good_cost_return",
+                "type": "double"
+              },
+              {
+                "name": "wrong_good_cost",
+                "type": "double"
+              },
+              {
+                "name": "wrong_freight_cost",
+                "type": "double"
+              },
+              {
+                "name": "extract_price",
+                "type": "double"
+              },
+              {
+                "name": "extract_refund",
+                "type": "double"
+              },
+              {
+                "name": "return_date",
+                "type": "string"
+              },
+              {
+                "name": "wrong_date",
+                "type": "string"
+              },
+              {
+                "name": "extract_price_date",
+                "type": "string"
+              },
+              {
+                "name": "extract_refund_date",
+                "type": "string"
+              },
+              {
+                "name": "return_reason",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

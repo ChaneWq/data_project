@@ -1,0 +1,411 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`SalesInvoiceId`",
+              "`SalesInvoiceNo`",
+              "`ReferenceNo`",
+              "`OrderNo`",
+              "`ClientOrderCode`",
+              "`ClientUserAccount`",
+              "`ShippingStatus`",
+              "`SalesInvoiceType`",
+              "`SynStatus`",
+              "`SynInfo`",
+              "`BiilOfGoodsStatus`",
+              "`Currency`",
+              "`CurrencyRate`",
+              "`EstimateCostTotal`",
+              "`ActualTotalFreight`",
+              "`EstimateTotalFreight`",
+              "`ConsigneeProvince`",
+              "`BillCostTotal`",
+              "`BillTotalFreight`",
+              "`Core`",
+              "`ActualCostTotal`",
+              "`ShipTotalWeight`",
+              "`Wey`",
+              "`ConsigneeCountry`",
+              "`ConsigneeCity`",
+              "`ConsigneeCompany`",
+              "`ConsigneeFirstName`",
+              "`ConsigneeLastName`",
+              "`ConsigneeEmail`",
+              "`ConsigneeTelephone`",
+              "`ConsigneeZipCode`",
+              "`ConsigneeAddress1`",
+              "`ConsigneeAddress2`",
+              "`ConsigneeAddress3`",
+              "`DeliveryCode`",
+              "`DeliveryName`",
+              "`PlatformDeliveryCode`",
+              "`PlatformDeliveryName`",
+              "`SupplierDeliveryCode`",
+              "`SupplierDeliveryName`",
+              "`EstimateStockCode`",
+              "`EstimateStockName`",
+              "`ActualStockCode`",
+              "`ActualStockName`",
+              "`TrackingNo`",
+              "`IsGSP`",
+              "`Note`",
+              "`CreateMan`",
+              "`ShouldPayDailyStatus`",
+              "`ASCANTime`",
+              "`IsASCANQualified`",
+              "`DSCANTime`",
+              "`IsDSCANQualified`",
+              "`ShouldReceivablesDailyStatus`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`",
+              "`InvoiceNum`",
+              "`OrderNum`",
+              "`PaPoNum`",
+              "`entryTime`",
+              "`SendDateTime`",
+              "`HandleByTime`",
+              "`ShopCode`",
+              "`ShopName`",
+              "`IsUnpacking`",
+              "`ErrorType`",
+              "`ErrorMessage`",
+              "`SupplierCode`",
+              "`SupplierName`",
+              "`OrderType`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "SalesInvoice"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_pricefix_order_salesinvoice_tmp",
+            "fileName": "ods_pricefix_order_salesinvoice_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "salesinvoiceid",
+                "type": "bigint"
+              },
+              {
+                "name": "salesinvoiceno",
+                "type": "string"
+              },
+              {
+                "name": "referenceno",
+                "type": "string"
+              },
+              {
+                "name": "orderno",
+                "type": "string"
+              },
+              {
+                "name": "clientordercode",
+                "type": "string"
+              },
+              {
+                "name": "clientuseraccount",
+                "type": "string"
+              },
+              {
+                "name": "shippingstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "salesinvoicetype",
+                "type": "smallint"
+              },
+              {
+                "name": "synstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "syninfo",
+                "type": "string"
+              },
+              {
+                "name": "biilofgoodsstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "currencyrate",
+                "type": "string"
+              },
+              {
+                "name": "estimatecosttotal",
+                "type": "string"
+              },
+              {
+                "name": "actualtotalfreight",
+                "type": "string"
+              },
+              {
+                "name": "estimatetotalfreight",
+                "type": "string"
+              },
+              {
+                "name": "consigneeprovince",
+                "type": "string"
+              },
+              {
+                "name": "billcosttotal",
+                "type": "string"
+              },
+              {
+                "name": "billtotalfreight",
+                "type": "string"
+              },
+              {
+                "name": "core",
+                "type": "string"
+              },
+              {
+                "name": "actualcosttotal",
+                "type": "string"
+              },
+              {
+                "name": "shiptotalweight",
+                "type": "string"
+              },
+              {
+                "name": "wey",
+                "type": "smallint"
+              },
+              {
+                "name": "consigneecountry",
+                "type": "string"
+              },
+              {
+                "name": "consigneecity",
+                "type": "string"
+              },
+              {
+                "name": "consigneecompany",
+                "type": "string"
+              },
+              {
+                "name": "consigneefirstname",
+                "type": "string"
+              },
+              {
+                "name": "consigneelastname",
+                "type": "string"
+              },
+              {
+                "name": "consigneeemail",
+                "type": "string"
+              },
+              {
+                "name": "consigneetelephone",
+                "type": "string"
+              },
+              {
+                "name": "consigneezipcode",
+                "type": "string"
+              },
+              {
+                "name": "consigneeaddress1",
+                "type": "string"
+              },
+              {
+                "name": "consigneeaddress2",
+                "type": "string"
+              },
+              {
+                "name": "consigneeaddress3",
+                "type": "string"
+              },
+              {
+                "name": "deliverycode",
+                "type": "string"
+              },
+              {
+                "name": "deliveryname",
+                "type": "string"
+              },
+              {
+                "name": "platformdeliverycode",
+                "type": "string"
+              },
+              {
+                "name": "platformdeliveryname",
+                "type": "string"
+              },
+              {
+                "name": "supplierdeliverycode",
+                "type": "string"
+              },
+              {
+                "name": "supplierdeliveryname",
+                "type": "string"
+              },
+              {
+                "name": "estimatestockcode",
+                "type": "string"
+              },
+              {
+                "name": "estimatestockname",
+                "type": "string"
+              },
+              {
+                "name": "actualstockcode",
+                "type": "string"
+              },
+              {
+                "name": "actualstockname",
+                "type": "string"
+              },
+              {
+                "name": "trackingno",
+                "type": "string"
+              },
+              {
+                "name": "isgsp",
+                "type": "smallint"
+              },
+              {
+                "name": "note",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "shouldpaydailystatus",
+                "type": "smallint"
+              },
+              {
+                "name": "ascantime",
+                "type": "timestamp"
+              },
+              {
+                "name": "isascanqualified",
+                "type": "smallint"
+              },
+              {
+                "name": "dscantime",
+                "type": "timestamp"
+              },
+              {
+                "name": "isdscanqualified",
+                "type": "smallint"
+              },
+              {
+                "name": "shouldreceivablesdailystatus",
+                "type": "smallint"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              },
+              {
+                "name": "invoicenum",
+                "type": "string"
+              },
+              {
+                "name": "ordernum",
+                "type": "string"
+              },
+              {
+                "name": "paponum",
+                "type": "string"
+              },
+              {
+                "name": "entrytime",
+                "type": "timestamp"
+              },
+              {
+                "name": "senddatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "handlebytime",
+                "type": "timestamp"
+              },
+              {
+                "name": "shopcode",
+                "type": "string"
+              },
+              {
+                "name": "shopname",
+                "type": "string"
+              },
+              {
+                "name": "isunpacking",
+                "type": "smallint"
+              },
+              {
+                "name": "errortype",
+                "type": "smallint"
+              },
+              {
+                "name": "errormessage",
+                "type": "string"
+              },
+              {
+                "name": "suppliercode",
+                "type": "string"
+              },
+              {
+                "name": "suppliername",
+                "type": "string"
+              },
+              {
+                "name": "ordertype",
+                "type": "smallint"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

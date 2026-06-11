@@ -1,0 +1,116 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "sku_on_bundle",
+              "sku_on_bundle_tem",
+              "sku_on_supply",
+              "replace_check",
+              "sku_on_supply_new",
+              "weight",
+              "weight_str",
+              "is_new",
+              "type",
+              "lc",
+              "part_no",
+              "uid",
+              "ops_supplier_code"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "sku_match_code"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_inventorycalculation_supply_sku_match_code_tmp",
+            "fileName": "ods_inventorycalculation_supply_sku_match_code_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "sku_on_bundle",
+                "type": "string"
+              },
+              {
+                "name": "sku_on_bundle_tem",
+                "type": "string"
+              },
+              {
+                "name": "sku_on_supply",
+                "type": "string"
+              },
+              {
+                "name": "replace_check",
+                "type": "string"
+              },
+              {
+                "name": "sku_on_supply_new",
+                "type": "string"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "weight_str",
+                "type": "string"
+              },
+              {
+                "name": "is_new",
+                "type": "int"
+              },
+              {
+                "name": "type",
+                "type": "int"
+              },
+              {
+                "name": "lc",
+                "type": "string"
+              },
+              {
+                "name": "part_no",
+                "type": "string"
+              },
+              {
+                "name": "uid",
+                "type": "string"
+              },
+              {
+                "name": "ops_supplier_code",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

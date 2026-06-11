@@ -1,0 +1,286 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`RefundOrderId`",
+              "`RefundOrderNo`",
+              "`SalesOrderNo`",
+              "`ClientOrderCode`",
+              "`SalesInvoiceNo`",
+              "`ReferenceNo`",
+              "`ClientUserAccount`",
+              "`ShopCode`",
+              "`ShopName`",
+              "`BillStatus`",
+              "`CancelStatus`",
+              "`SupplierName`",
+              "`SupplierCode`",
+              "`RefundType`",
+              "`RefundCategory`",
+              "`RefundType3`",
+              "`RefundStatus`",
+              "`RefundReason`",
+              "`CheckStatus`",
+              "`CheckOpinion`",
+              "`CheckMan`",
+              "`CheckDateTime`",
+              "`RefundAmount`",
+              "`FinalValueFee`",
+              "`GoodsAmount`",
+              "`OtherAmount`",
+              "`SalesTax`",
+              "`Freight`",
+              "`Currency`",
+              "`RefundMode`",
+              "`RefundAccountCode`",
+              "`RefundAccount`",
+              "`CustomerAccount`",
+              "`RefundTransactionNO`",
+              "`EbayDailyStatus`",
+              "`GenerateComplaintStatus`",
+              "`Remark`",
+              "`OriginalOrderNo`",
+              "`CancelReason`",
+              "`CancelId`",
+              "`CreateMan`",
+              "`ShouldReceivablesDailyStatus`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`RefundMatter`",
+              "`ResponsibleParty`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "RefundOrder"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_goodsmonitor_order_refundorder_tmp",
+            "fileName": "ods_goodsmonitor_order_refundorder_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "refundorderid",
+                "type": "bigint"
+              },
+              {
+                "name": "refundorderno",
+                "type": "string"
+              },
+              {
+                "name": "salesorderno",
+                "type": "string"
+              },
+              {
+                "name": "clientordercode",
+                "type": "string"
+              },
+              {
+                "name": "salesinvoiceno",
+                "type": "string"
+              },
+              {
+                "name": "referenceno",
+                "type": "string"
+              },
+              {
+                "name": "clientuseraccount",
+                "type": "string"
+              },
+              {
+                "name": "shopcode",
+                "type": "string"
+              },
+              {
+                "name": "shopname",
+                "type": "string"
+              },
+              {
+                "name": "billstatus",
+                "type": "int"
+              },
+              {
+                "name": "cancelstatus",
+                "type": "int"
+              },
+              {
+                "name": "suppliername",
+                "type": "string"
+              },
+              {
+                "name": "suppliercode",
+                "type": "string"
+              },
+              {
+                "name": "refundtype",
+                "type": "int"
+              },
+              {
+                "name": "refundcategory",
+                "type": "int"
+              },
+              {
+                "name": "refundtype3",
+                "type": "int"
+              },
+              {
+                "name": "refundstatus",
+                "type": "int"
+              },
+              {
+                "name": "refundreason",
+                "type": "string"
+              },
+              {
+                "name": "checkstatus",
+                "type": "int"
+              },
+              {
+                "name": "checkopinion",
+                "type": "string"
+              },
+              {
+                "name": "checkman",
+                "type": "string"
+              },
+              {
+                "name": "checkdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "refundamount",
+                "type": "double"
+              },
+              {
+                "name": "finalvaluefee",
+                "type": "double"
+              },
+              {
+                "name": "goodsamount",
+                "type": "double"
+              },
+              {
+                "name": "otheramount",
+                "type": "double"
+              },
+              {
+                "name": "salestax",
+                "type": "double"
+              },
+              {
+                "name": "freight",
+                "type": "double"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "refundmode",
+                "type": "int"
+              },
+              {
+                "name": "refundaccountcode",
+                "type": "string"
+              },
+              {
+                "name": "refundaccount",
+                "type": "string"
+              },
+              {
+                "name": "customeraccount",
+                "type": "string"
+              },
+              {
+                "name": "refundtransactionno",
+                "type": "string"
+              },
+              {
+                "name": "ebaydailystatus",
+                "type": "int"
+              },
+              {
+                "name": "generatecomplaintstatus",
+                "type": "int"
+              },
+              {
+                "name": "remark",
+                "type": "string"
+              },
+              {
+                "name": "originalorderno",
+                "type": "string"
+              },
+              {
+                "name": "cancelreason",
+                "type": "string"
+              },
+              {
+                "name": "cancelid",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "shouldreceivablesdailystatus",
+                "type": "int"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "refundmatter",
+                "type": "string"
+              },
+              {
+                "name": "responsibleparty",
+                "type": "int"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

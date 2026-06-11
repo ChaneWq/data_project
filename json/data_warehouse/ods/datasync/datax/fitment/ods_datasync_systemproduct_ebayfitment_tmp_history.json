@@ -1,0 +1,181 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`EbayFitmentId`",
+              "`ePID`",
+              "`YEAR`",
+              "`Make`",
+              "`Model`",
+              "`DriveType`",
+              "`Region`",
+              "`TRIM`",
+              "`SubModel`",
+              "`Body`",
+              "`NumDoors`",
+              "`ENGINE`",
+              "`Liter_Display`",
+              "`CC`",
+              "`CID`",
+              "`BlockType`",
+              "`Cylinders`",
+              "`FuelTypeName`",
+              "`CylinderTypeName`",
+              "`Aspiration`",
+              "`VERSION`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "ebayfitment"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_datasync_systemproduct_ebayfitment_tmp",
+            "fileName": "ods_datasync_systemproduct_ebayfitment_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "ebayfitmentid",
+                "type": "bigint"
+              },
+              {
+                "name": "epid",
+                "type": "string"
+              },
+              {
+                "name": "year",
+                "type": "bigint"
+              },
+              {
+                "name": "make",
+                "type": "string"
+              },
+              {
+                "name": "model",
+                "type": "string"
+              },
+              {
+                "name": "drivetype",
+                "type": "string"
+              },
+              {
+                "name": "region",
+                "type": "string"
+              },
+              {
+                "name": "trim",
+                "type": "string"
+              },
+              {
+                "name": "submodel",
+                "type": "string"
+              },
+              {
+                "name": "body",
+                "type": "string"
+              },
+              {
+                "name": "numdoors",
+                "type": "string"
+              },
+              {
+                "name": "engine",
+                "type": "string"
+              },
+              {
+                "name": "liter_display",
+                "type": "string"
+              },
+              {
+                "name": "cc",
+                "type": "string"
+              },
+              {
+                "name": "cid",
+                "type": "string"
+              },
+              {
+                "name": "blocktype",
+                "type": "string"
+              },
+              {
+                "name": "cylinders",
+                "type": "string"
+              },
+              {
+                "name": "fueltypename",
+                "type": "string"
+              },
+              {
+                "name": "cylindertypename",
+                "type": "string"
+              },
+              {
+                "name": "aspiration",
+                "type": "string"
+              },
+              {
+                "name": "version",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

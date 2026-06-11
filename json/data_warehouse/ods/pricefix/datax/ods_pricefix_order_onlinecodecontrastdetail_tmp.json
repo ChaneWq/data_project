@@ -1,0 +1,111 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`OnlineCodeContrastDetailId`",
+              "`OnlineCodeContrastId`",
+              "`GoodsId`",
+              "`GoodsCode`",
+              "`GoodsName`",
+              "`RelationNo`",
+              "`Qty`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "OnlineCodeContrastDetail"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_pricefix_order_onlinecodecontrastdetail_tmp",
+            "fileName": "ods_pricefix_order_onlinecodecontrastdetail_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "onlinecodecontrastdetailid",
+                "type": "bigint"
+              },
+              {
+                "name": "onlinecodecontrastid",
+                "type": "bigint"
+              },
+              {
+                "name": "goodsid",
+                "type": "bigint"
+              },
+              {
+                "name": "goodscode",
+                "type": "string"
+              },
+              {
+                "name": "goodsname",
+                "type": "string"
+              },
+              {
+                "name": "relationno",
+                "type": "string"
+              },
+              {
+                "name": "qty",
+                "type": "int"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

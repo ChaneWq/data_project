@@ -1,0 +1,111 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 1048576
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`SystemProductImageId`",
+              "`SystemProductId`",
+              "`ImageUrl`",
+              "`FileName`",
+              "`IsMainPicture`",
+              "`ImageHeight`",
+              "`ImageWidth`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "systemproductimage"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%?useSSL=false"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_dbqp_systemproductimage_tmp",
+            "fileName": "ods_dbqp_systemproductimage_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "systemproductimageid",
+                "type": "bigint"
+              },
+              {
+                "name": "systemproductid",
+                "type": "bigint"
+              },
+              {
+                "name": "imageurl",
+                "type": "string"
+              },
+              {
+                "name": "filename",
+                "type": "string"
+              },
+              {
+                "name": "ismainpicture",
+                "type": "int"
+              },
+              {
+                "name": "imageheight",
+                "type": "int"
+              },
+              {
+                "name": "imagewidth",
+                "type": "int"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "string"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "string"
+              },
+              {
+                "name": "trversion",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

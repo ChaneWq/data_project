@@ -1,0 +1,136 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`BundleId`",
+              "`BundleCode`",
+              "`BundleSKU`",
+              "`BundleCategoryId`",
+              "`BrandId`",
+              "`Qty`",
+              "`FitmentCount`",
+              "`BundleRuleId`",
+              "`BundleStatus`",
+              "`ConfirmorMan`",
+              "`ConfirmDate`",
+              "`BundleSource`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "bundle"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_datasync_systemproduct_bundle_tmp",
+            "fileName": "ods_datasync_systemproduct_bundle_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "bundleid",
+                "type": "bigint"
+              },
+              {
+                "name": "bundlecode",
+                "type": "string"
+              },
+              {
+                "name": "bundlesku",
+                "type": "string"
+              },
+              {
+                "name": "bundlecategoryid",
+                "type": "bigint"
+              },
+              {
+                "name": "brandid",
+                "type": "bigint"
+              },
+              {
+                "name": "qty",
+                "type": "int"
+              },
+              {
+                "name": "fitmentcount",
+                "type": "int"
+              },
+              {
+                "name": "bundleruleid",
+                "type": "bigint"
+              },
+              {
+                "name": "bundlestatus",
+                "type": "smallint"
+              },
+              {
+                "name": "confirmorman",
+                "type": "string"
+              },
+              {
+                "name": "confirmdate",
+                "type": "timestamp"
+              },
+              {
+                "name": "bundlesource",
+                "type": "smallint"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

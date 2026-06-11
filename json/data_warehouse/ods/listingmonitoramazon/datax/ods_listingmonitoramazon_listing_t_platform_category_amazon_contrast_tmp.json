@@ -1,0 +1,126 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ztxt_username%",
+            "password": "%mysql_ztxt_password%",
+            "column": [
+              "`id`",
+              "`category_third_id`",
+              "`category_first_name`",
+              "`category_second_name`",
+              "`category_third_name`",
+              "`item_type_src`",
+              "`item_type`",
+              "`feed_product_type`",
+              "`contains_liquid_contents`",
+              "`is_expiration_dated_product`",
+              "`delete_flag`",
+              "`create_user_id`",
+              "`update_user_id`",
+              "`create_time`",
+              "`update_time`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "t_platform_category_amazon_contrast"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ztxt_host%:%mysql_ztxt_port%/%mysql_ztxt_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_listingmonitoramazon_listing_t_platform_category_amazon_contrast_tmp",
+            "fileName": "ods_listingmonitoramazon_listing_t_platform_category_amazon_contrast_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "category_third_id",
+                "type": "string"
+              },
+              {
+                "name": "category_first_name",
+                "type": "string"
+              },
+              {
+                "name": "category_second_name",
+                "type": "string"
+              },
+              {
+                "name": "category_third_name",
+                "type": "string"
+              },
+              {
+                "name": "item_type_src",
+                "type": "string"
+              },
+              {
+                "name": "item_type",
+                "type": "string"
+              },
+              {
+                "name": "feed_product_type",
+                "type": "string"
+              },
+              {
+                "name": "contains_liquid_contents",
+                "type": "string"
+              },
+              {
+                "name": "is_expiration_dated_product",
+                "type": "string"
+              },
+              {
+                "name": "delete_flag",
+                "type": "int"
+              },
+              {
+                "name": "create_user_id",
+                "type": "int"
+              },
+              {
+                "name": "update_user_id",
+                "type": "int"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

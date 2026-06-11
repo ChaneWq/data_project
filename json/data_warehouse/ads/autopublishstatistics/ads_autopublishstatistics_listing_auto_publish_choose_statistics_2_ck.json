@@ -1,0 +1,159 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ads_autopublishstatistics_listing_auto_publish_choose_statistics_tmp",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "string"
+              },
+              {
+                "index": "1",
+                "type": "string"
+              },
+              {
+                "index": "2",
+                "type": "string"
+              },
+              {
+                "index": "3",
+                "type": "double"
+              },
+              {
+                "index": "4",
+                "type": "double"
+              },
+              {
+                "index": "5",
+                "type": "double"
+              },
+              {
+                "index": "6",
+                "type": "double"
+              },
+              {
+                "index": "7",
+                "type": "double"
+              },
+              {
+                "index": "8",
+                "type": "double"
+              },
+              {
+                "index": "9",
+                "type": "double"
+              },
+              {
+                "index": "10",
+                "type": "double"
+              },
+              {
+                "index": "11",
+                "type": "double"
+              },
+              {
+                "index": "12",
+                "type": "double"
+              },
+              {
+                "index": "13",
+                "type": "double"
+              },
+              {
+                "index": "14",
+                "type": "double"
+              },
+              {
+                "index": "15",
+                "type": "double"
+              },
+              {
+                "index": "16",
+                "type": "double"
+              },
+              {
+                "index": "17",
+                "type": "double"
+              },
+              {
+                "index": "18",
+                "type": "double"
+              },
+              {
+                "index": "19",
+                "type": "double"
+              },
+              {
+                "index": "20",
+                "type": "double"
+              },
+              {
+                "index": "21",
+                "type": "double"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_bigdata_username%",
+            "password": "%clickhouse_bigdata_password%",
+            "column": [
+              "choose_date",
+              "platform",
+              "shop_name",
+              "choose_total_cnt",
+              "choose_valid_cnt",
+              "price_qualified_cnt",
+              "price_unqualified_cnt",
+              "title_normal_cnt",
+              "title_error_cnt",
+              "title_qualified_cnt",
+              "image_normal_cnt",
+              "image_error_cnt",
+              "wait_for_examine_cnt",
+              "refuse_examine_cnt",
+              "wait_for_publish_cnt",
+              "intercept_cnt",
+              "publish_cnt",
+              "fail_publish_cnt",
+              "online_cnt",
+              "remove_cnt",
+              "sale_order_cnt",
+              "after_sale_cnt"
+            ],
+            "preSql": [
+              "ALTER TABLE ads_autopublishstatistics_listing_auto_publish_choose_statistics DELETE WHERE dt=today()-1"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "ads_autopublishstatistics_listing_auto_publish_choose_statistics"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_bigdata_host%:%clickhouse_bigdata_port%/%clickhouse_bigdata_dbname%?socket_timeout=5000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

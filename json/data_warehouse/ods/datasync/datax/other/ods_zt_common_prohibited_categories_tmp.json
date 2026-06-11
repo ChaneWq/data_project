@@ -1,0 +1,106 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 1048576
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ztxt_username%",
+            "password": "%mysql_ztxt_password%",
+            "column": [
+              "`id`",
+              "`platform`",
+              "`category_third_id`",
+              "`category_third_name`",
+              "`delete_flag`",
+              "`create_user_id`",
+              "`update_user_id`",
+              "`create_time`",
+              "`update_time`",
+              "`status`",
+              "`remark`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "common_prohibited_categories"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ztxt_host%:%mysql_ztxt_port%/%mysql_ztxt_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://10.1.3.41:8020",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_zt_common_prohibited_categories_tmp",
+            "fileName": "ods_zt_common_prohibited_categories_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "platform",
+                "type": "string"
+              },
+              {
+                "name": "category_third_id",
+                "type": "bigint"
+              },
+              {
+                "name": "category_third_name",
+                "type": "string"
+              },
+              {
+                "name": "delete_flag",
+                "type": "tinyint"
+              },
+              {
+                "name": "create_user_id",
+                "type": "bigint"
+              },
+              {
+                "name": "update_user_id",
+                "type": "bigint"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "status",
+                "type": "tinyint"
+              },
+              {
+                "name": "remark",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`ReturnOrderId`",
+              "`ReturnOrderNo`",
+              "`SalesOrderNo`",
+              "`ClientOrderCode`",
+              "`SalesInvoiceNo`",
+              "`ClientUserAccount`",
+              "`ShopCode`",
+              "`ShopName`",
+              "`ReturnBillStatus`",
+              "`SupplierName`",
+              "`SupplierCode`",
+              "`ReturnOrderStatus`",
+              "`ReturnOrderType`",
+              "`ReturnAuditingStatus`",
+              "`ReturnReason`",
+              "`ReturnTrackingNumber`",
+              "`TrackingNumberUpDateTime`",
+              "`ReturnApplicationNum`",
+              "`ReturnApplicationConfirmNum`",
+              "`ReturnAuditingOpinion`",
+              "`ReturnAuditingDateTime`",
+              "`ReturnAuditingMan`",
+              "`ReturnStockCode`",
+              "`ReturnStockName`",
+              "`RecipientName`",
+              "`PostCode`",
+              "`ReturnsAddress`",
+              "`StockHandleStatus`",
+              "`ReturnFreightBear`",
+              "`ReturnFreight`",
+              "`Currency`",
+              "`TransferStockName`",
+              "`TransferTrackingNumber`",
+              "`ArriveTransferDateTime`",
+              "`SupplierReturnRulesId`",
+              "`IsReturnLabel`",
+              "`Note`",
+              "`CreateMan`",
+              "`ReturnMatter`",
+              "`ShouldPayDailyStatus`",
+              "`SignForStatus`",
+              "`ExceptionsReasonCode`",
+              "`SignForNote`",
+              "`ExceptionsReasonName`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "ReturnOrder"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_goodsmonitor_order_returnorder_tmp",
+            "fileName": "ods_goodsmonitor_order_returnorder_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "returnorderid",
+                "type": "bigint"
+              },
+              {
+                "name": "returnorderno",
+                "type": "string"
+              },
+              {
+                "name": "salesorderno",
+                "type": "string"
+              },
+              {
+                "name": "clientordercode",
+                "type": "string"
+              },
+              {
+                "name": "salesinvoiceno",
+                "type": "string"
+              },
+              {
+                "name": "clientuseraccount",
+                "type": "string"
+              },
+              {
+                "name": "shopcode",
+                "type": "string"
+              },
+              {
+                "name": "shopname",
+                "type": "string"
+              },
+              {
+                "name": "returnbillstatus",
+                "type": "int"
+              },
+              {
+                "name": "suppliername",
+                "type": "string"
+              },
+              {
+                "name": "suppliercode",
+                "type": "string"
+              },
+              {
+                "name": "returnorderstatus",
+                "type": "int"
+              },
+              {
+                "name": "returnordertype",
+                "type": "int"
+              },
+              {
+                "name": "returnauditingstatus",
+                "type": "int"
+              },
+              {
+                "name": "returnreason",
+                "type": "string"
+              },
+              {
+                "name": "returntrackingnumber",
+                "type": "string"
+              },
+              {
+                "name": "trackingnumberupdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "returnapplicationnum",
+                "type": "string"
+              },
+              {
+                "name": "returnapplicationconfirmnum",
+                "type": "string"
+              },
+              {
+                "name": "returnauditingopinion",
+                "type": "string"
+              },
+              {
+                "name": "returnauditingdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "returnauditingman",
+                "type": "string"
+              },
+              {
+                "name": "returnstockcode",
+                "type": "string"
+              },
+              {
+                "name": "returnstockname",
+                "type": "string"
+              },
+              {
+                "name": "recipientname",
+                "type": "string"
+              },
+              {
+                "name": "postcode",
+                "type": "string"
+              },
+              {
+                "name": "returnsaddress",
+                "type": "string"
+              },
+              {
+                "name": "stockhandlestatus",
+                "type": "int"
+              },
+              {
+                "name": "returnfreightbear",
+                "type": "int"
+              },
+              {
+                "name": "returnfreight",
+                "type": "double"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "transferstockname",
+                "type": "string"
+              },
+              {
+                "name": "transfertrackingnumber",
+                "type": "string"
+              },
+              {
+                "name": "arrivetransferdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "supplierreturnrulesid",
+                "type": "bigint"
+              },
+              {
+                "name": "isreturnlabel",
+                "type": "int"
+              },
+              {
+                "name": "note",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "returnmatter",
+                "type": "string"
+              },
+              {
+                "name": "shouldpaydailystatus",
+                "type": "int"
+              },
+              {
+                "name": "signforstatus",
+                "type": "int"
+              },
+              {
+                "name": "exceptionsreasoncode",
+                "type": "string"
+              },
+              {
+                "name": "signfornote",
+                "type": "string"
+              },
+              {
+                "name": "exceptionsreasonname",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

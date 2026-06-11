@@ -1,0 +1,84 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ods_pricefix_supply_new_supplier_profit_rate_sync",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "string"
+              },
+              {
+                "index": "1",
+                "type": "string"
+              },
+              {
+                "index": "2",
+                "type": "string"
+              },
+              {
+                "index": "3",
+                "type": "string"
+              },
+              {
+                "index": "4",
+                "type": "string"
+              },
+              {
+                "index": "5",
+                "type": "string"
+              },
+              {
+                "index": "6",
+                "type": "double"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_write_username%",
+            "password": "%clickhouse_gzqp_prod_write_password%",
+            "column": [
+              "platform",
+              "supplier",
+              "brand",
+              "part_type",
+              "source",
+              "all_msg",
+              "profit_rate"
+            ],
+            "preSql": [
+              "truncate table ods_pricefix_supply_new_supplier_profit_rate"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "ods_pricefix_supply_new_supplier_profit_rate"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_gzqp_prod_write_host%:%clickhouse_gzqp_prod_write_port%/%clickhouse_gzqp_prod_write_dbname%?socket_timeout=5000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ztxt_username%",
+            "password": "%mysql_ztxt_password%",
+            "column": [
+              "`id`",
+              "`listing_choose_id`",
+              "`listing_id`",
+              "`sku`",
+              "`asin`",
+              "`sort`",
+              "`type`",
+              "`name`",
+              "`value`",
+              "`delete_flag`",
+              "`create_time`",
+              "`update_time`",
+              "`create_user_id`",
+              "`update_user_id`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "listing_attribute_amazon"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ztxt_host%:%mysql_ztxt_port%/%mysql_ztxt_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_listingmonitoramazon_listing_listing_attribute_amazon_tmp",
+            "fileName": "ods_listingmonitoramazon_listing_listing_attribute_amazon_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "listing_choose_id",
+                "type": "bigint"
+              },
+              {
+                "name": "listing_id",
+                "type": "bigint"
+              },
+              {
+                "name": "sku",
+                "type": "string"
+              },
+              {
+                "name": "asin",
+                "type": "string"
+              },
+              {
+                "name": "sort",
+                "type": "int"
+              },
+              {
+                "name": "type",
+                "type": "smallint"
+              },
+              {
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "type": "string"
+              },
+              {
+                "name": "delete_flag",
+                "type": "smallint"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "create_user_id",
+                "type": "bigint"
+              },
+              {
+                "name": "update_user_id",
+                "type": "bigint"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

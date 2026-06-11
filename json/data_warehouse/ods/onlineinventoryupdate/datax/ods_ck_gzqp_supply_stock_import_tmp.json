@@ -1,0 +1,102 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 1048576
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "ops_supply_code",
+              "ops_supply_name",
+              "supply_code",
+              "supply_name",
+              "lc",
+              "part_no",
+              "price",
+              "weight",
+              "stock",
+              "dt"
+            ],
+            "where": "dt=toString(today())",
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "supply_stock_import"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_ck_gzqp_supply_stock_import_tmp",
+            "fileName": "supply_stock_import",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "ops_supply_code",
+                "type": "string"
+              },
+              {
+                "name": "ops_supply_name",
+                "type": "string"
+              },
+              {
+                "name": "supply_code",
+                "type": "string"
+              },
+              {
+                "name": "supply_name",
+                "type": "string"
+              },
+              {
+                "name": "lc",
+                "type": "string"
+              },
+              {
+                "name": "part_no",
+                "type": "string"
+              },
+              {
+                "name": "price",
+                "type": "double"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "stock",
+                "type": "bigint"
+              },
+              {
+                "name": "dt",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

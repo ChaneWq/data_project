@@ -1,0 +1,241 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`SystemProductId`",
+              "`SystemCategoryFirstId`",
+              "`SystemCategorySecondId`",
+              "`SystemCategoryThirdId`",
+              "`Source`",
+              "`BrandId`",
+              "`PartType`",
+              "`PositionInfoId`",
+              "`ReferenceCode`",
+              "`ProducCode`",
+              "`Title`",
+              "`SubTitle`",
+              "`MPN`",
+              "`UPC`",
+              "`Stock`",
+              "`Price`",
+              "`Currency`",
+              "`Length`",
+              "`Height`",
+              "`Width`",
+              "`SizeUnit`",
+              "`Weight`",
+              "`WeightUnit`",
+              "`ShortDescription`",
+              "`Description`",
+              "`SupplierCode`",
+              "`SupplierName`",
+              "`Freight`",
+              "`BillsStatus`",
+              "`BillsErrorReason`",
+              "`TrialStaus`",
+              "`TrialReason`",
+              "`IsValid`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "systemproduct"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_onlineinventoryupdate_systemproduct_systemproduct_tmp",
+            "fileName": "ods_onlineinventoryupdate_systemproduct_systemproduct_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "systemproductid",
+                "type": "bigint"
+              },
+              {
+                "name": "systemcategoryfirstid",
+                "type": "bigint"
+              },
+              {
+                "name": "systemcategorysecondid",
+                "type": "bigint"
+              },
+              {
+                "name": "systemcategorythirdid",
+                "type": "bigint"
+              },
+              {
+                "name": "source",
+                "type": "int"
+              },
+              {
+                "name": "brandid",
+                "type": "bigint"
+              },
+              {
+                "name": "parttype",
+                "type": "string"
+              },
+              {
+                "name": "positioninfoid",
+                "type": "bigint"
+              },
+              {
+                "name": "referencecode",
+                "type": "string"
+              },
+              {
+                "name": "produccode",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "subtitle",
+                "type": "string"
+              },
+              {
+                "name": "mpn",
+                "type": "string"
+              },
+              {
+                "name": "upc",
+                "type": "string"
+              },
+              {
+                "name": "stock",
+                "type": "bigint"
+              },
+              {
+                "name": "price",
+                "type": "string"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "length",
+                "type": "string"
+              },
+              {
+                "name": "height",
+                "type": "string"
+              },
+              {
+                "name": "width",
+                "type": "string"
+              },
+              {
+                "name": "sizeunit",
+                "type": "int"
+              },
+              {
+                "name": "weight",
+                "type": "string"
+              },
+              {
+                "name": "weightunit",
+                "type": "int"
+              },
+              {
+                "name": "shortdescription",
+                "type": "string"
+              },
+              {
+                "name": "description",
+                "type": "string"
+              },
+              {
+                "name": "suppliercode",
+                "type": "string"
+              },
+              {
+                "name": "suppliername",
+                "type": "string"
+              },
+              {
+                "name": "freight",
+                "type": "string"
+              },
+              {
+                "name": "billsstatus",
+                "type": "int"
+              },
+              {
+                "name": "billserrorreason",
+                "type": "int"
+              },
+              {
+                "name": "trialstaus",
+                "type": "int"
+              },
+              {
+                "name": "trialreason",
+                "type": "int"
+              },
+              {
+                "name": "isvalid",
+                "type": "int"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

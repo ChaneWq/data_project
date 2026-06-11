@@ -1,0 +1,251 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`PublishedGoodsId`",
+              "`PlatformId`",
+              "`ShopId`",
+              "`SystemProductId`",
+              "`PublishedGoodsSKU`",
+              "`ItemId`",
+              "`ListingSource`",
+              "`PublishedTitle`",
+              "`PublishedSubTitle`",
+              "`PublishedCurrency`",
+              "`PublishedPrice`",
+              "`PublishedFreight`",
+              "`TotalCost`",
+              "`ProfitType`",
+              "`ProfitMargin`",
+              "`PlatformRate`",
+              "`PublishedInventory`",
+              "`PublishedStatus`",
+              "`BillsStatus`",
+              "`ImgStatus`",
+              "`UpdateImgType`",
+              "`TitleStatus`",
+              "`ErrorReason`",
+              "`PositionContent`",
+              "`Qty`",
+              "`PackageIncluded`",
+              "`PublishedType`",
+              "`PublishedDescribe`",
+              "`PublishedDateTime`",
+              "`LowerShelfDateTime`",
+              "`PushStatus`",
+              "`PushMan`",
+              "`PushDateTime`",
+              "`PublishedNote`",
+              "`CreateMan`",
+              "`CopyItemId`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "publishedgoods"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_onlineinventoryupdate_systemproduct_publishedgoods_tmp",
+            "fileName": "ods_onlineinventoryupdate_systemproduct_publishedgoods_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "publishedgoodsid",
+                "type": "bigint"
+              },
+              {
+                "name": "platformid",
+                "type": "bigint"
+              },
+              {
+                "name": "shopid",
+                "type": "bigint"
+              },
+              {
+                "name": "systemproductid",
+                "type": "bigint"
+              },
+              {
+                "name": "publishedgoodssku",
+                "type": "string"
+              },
+              {
+                "name": "itemid",
+                "type": "string"
+              },
+              {
+                "name": "listingsource",
+                "type": "int"
+              },
+              {
+                "name": "publishedtitle",
+                "type": "string"
+              },
+              {
+                "name": "publishedsubtitle",
+                "type": "string"
+              },
+              {
+                "name": "publishedcurrency",
+                "type": "string"
+              },
+              {
+                "name": "publishedprice",
+                "type": "double"
+              },
+              {
+                "name": "publishedfreight",
+                "type": "double"
+              },
+              {
+                "name": "totalcost",
+                "type": "double"
+              },
+              {
+                "name": "profittype",
+                "type": "smallint"
+              },
+              {
+                "name": "profitmargin",
+                "type": "double"
+              },
+              {
+                "name": "platformrate",
+                "type": "double"
+              },
+              {
+                "name": "publishedinventory",
+                "type": "int"
+              },
+              {
+                "name": "publishedstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "billsstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "imgstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "updateimgtype",
+                "type": "smallint"
+              },
+              {
+                "name": "titlestatus",
+                "type": "smallint"
+              },
+              {
+                "name": "errorreason",
+                "type": "string"
+              },
+              {
+                "name": "positioncontent",
+                "type": "string"
+              },
+              {
+                "name": "qty",
+                "type": "int"
+              },
+              {
+                "name": "packageincluded",
+                "type": "string"
+              },
+              {
+                "name": "publishedtype",
+                "type": "smallint"
+              },
+              {
+                "name": "publisheddescribe",
+                "type": "string"
+              },
+              {
+                "name": "publisheddatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "lowershelfdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "pushstatus",
+                "type": "smallint"
+              },
+              {
+                "name": "pushman",
+                "type": "string"
+              },
+              {
+                "name": "pushdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "publishednote",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "copyitemid",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

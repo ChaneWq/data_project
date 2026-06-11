@@ -1,0 +1,217 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "supply_name",
+              "brand1",
+              "brand2",
+              "lc",
+              "part_no",
+              "original_part_no",
+              "weight_unit",
+              "weight",
+              "dim_weight",
+              "ship_weight",
+              "length",
+              "height",
+              "width",
+              "size_unit",
+              "upc",
+              "stock",
+              "other_stock",
+              "stock_used",
+              "remnant_stock",
+              "currency",
+              "cost_price",
+              "core",
+              "active_type",
+              "min_order_qty",
+              "sales_status",
+              "description",
+              "status",
+              "stock_update_time",
+              "create_time",
+              "creator",
+              "relationship_type",
+              "relationship",
+              "dt"
+            ],
+            "where": "dt=(SELECT max(dt) FROM supply_stock_self)",
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "supply_stock_self"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_inventorycalculation_supply_supply_stock_self_tmp",
+            "fileName": "ods_inventorycalculation_supply_supply_stock_self_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "supply_name",
+                "type": "string"
+              },
+              {
+                "name": "brand1",
+                "type": "string"
+              },
+              {
+                "name": "brand2",
+                "type": "string"
+              },
+              {
+                "name": "lc",
+                "type": "string"
+              },
+              {
+                "name": "part_no",
+                "type": "string"
+              },
+              {
+                "name": "original_part_no",
+                "type": "string"
+              },
+              {
+                "name": "weight_unit",
+                "type": "string"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "dim_weight",
+                "type": "double"
+              },
+              {
+                "name": "ship_weight",
+                "type": "double"
+              },
+              {
+                "name": "length",
+                "type": "int"
+              },
+              {
+                "name": "height",
+                "type": "int"
+              },
+              {
+                "name": "width",
+                "type": "int"
+              },
+              {
+                "name": "size_unit",
+                "type": "string"
+              },
+              {
+                "name": "upc",
+                "type": "string"
+              },
+              {
+                "name": "stock",
+                "type": "int"
+              },
+              {
+                "name": "other_stock",
+                "type": "int"
+              },
+              {
+                "name": "stock_used",
+                "type": "int"
+              },
+              {
+                "name": "remnant_stock",
+                "type": "int"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "cost_price",
+                "type": "double"
+              },
+              {
+                "name": "core",
+                "type": "string"
+              },
+              {
+                "name": "active_type",
+                "type": "string"
+              },
+              {
+                "name": "min_order_qty",
+                "type": "smallint"
+              },
+              {
+                "name": "sales_status",
+                "type": "string"
+              },
+              {
+                "name": "description",
+                "type": "string"
+              },
+              {
+                "name": "status",
+                "type": "string"
+              },
+              {
+                "name": "stock_update_time",
+                "type": "string"
+              },
+              {
+                "name": "create_time",
+                "type": "string"
+              },
+              {
+                "name": "creator",
+                "type": "string"
+              },
+              {
+                "name": "relationship_type",
+                "type": "string"
+              },
+              {
+                "name": "relationship",
+                "type": "string"
+              },
+              {
+                "name": "dt",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`GoodsSupplierGoodsContrastId`",
+              "`GoodsId`",
+              "`GoodsCode`",
+              "`GoodsName`",
+              "`RelationNo`",
+              "`Brand`",
+              "`SupplierGoodsId`",
+              "`SupplierCode`",
+              "`SupplierName`",
+              "`MasterLC`",
+              "`PartNo`",
+              "`OriginalPartNo`",
+              "`Weight`",
+              "`DimWeight`",
+              "`ShipWeight`",
+              "`Length`",
+              "`Height`",
+              "`Width`",
+              "`DimensionalUnit`",
+              "`Wey`",
+              "`UPC`",
+              "`Brand1`",
+              "`Brand2`",
+              "`Inventory`",
+              "`OtherInventory`",
+              "`InventoryOccupy`",
+              "`RemnantInventory`",
+              "`CostPrice`",
+              "`CORE`",
+              "`IsValid`",
+              "`ActiveType`",
+              "`InventoryUpDateTime`",
+              "`Currency`",
+              "`OnSaleStatus`",
+              "`MinimumQuantity`",
+              "`Note`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "GoodsSupplierGoodsContrast"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://10.1.3.41:8020",
+            "fileType": "orc",
+            "path": "/warehouse/tablespace/external/hive/bigdata_dev.db/ods_datasync_goods_goodssuppliergoodscontrast_tmp",
+            "fileName": "ods_datasync_goods_goodssuppliergoodscontrast_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "goodssuppliergoodscontrastid",
+                "type": "bigint"
+              },
+              {
+                "name": "goodsid",
+                "type": "bigint"
+              },
+              {
+                "name": "goodscode",
+                "type": "string"
+              },
+              {
+                "name": "goodsname",
+                "type": "string"
+              },
+              {
+                "name": "relationno",
+                "type": "string"
+              },
+              {
+                "name": "brand",
+                "type": "string"
+              },
+              {
+                "name": "suppliergoodsid",
+                "type": "bigint"
+              },
+              {
+                "name": "suppliercode",
+                "type": "string"
+              },
+              {
+                "name": "suppliername",
+                "type": "string"
+              },
+              {
+                "name": "masterlc",
+                "type": "string"
+              },
+              {
+                "name": "partno",
+                "type": "string"
+              },
+              {
+                "name": "originalpartno",
+                "type": "string"
+              },
+              {
+                "name": "weight",
+                "type": "double"
+              },
+              {
+                "name": "dimweight",
+                "type": "double"
+              },
+              {
+                "name": "shipweight",
+                "type": "double"
+              },
+              {
+                "name": "length",
+                "type": "double"
+              },
+              {
+                "name": "height",
+                "type": "double"
+              },
+              {
+                "name": "width",
+                "type": "double"
+              },
+              {
+                "name": "dimensionalunit",
+                "type": "smallint"
+              },
+              {
+                "name": "wey",
+                "type": "smallint"
+              },
+              {
+                "name": "upc",
+                "type": "string"
+              },
+              {
+                "name": "brand1",
+                "type": "string"
+              },
+              {
+                "name": "brand2",
+                "type": "string"
+              },
+              {
+                "name": "inventory",
+                "type": "int"
+              },
+              {
+                "name": "otherinventory",
+                "type": "int"
+              },
+              {
+                "name": "inventoryoccupy",
+                "type": "int"
+              },
+              {
+                "name": "remnantinventory",
+                "type": "int"
+              },
+              {
+                "name": "costprice",
+                "type": "double"
+              },
+              {
+                "name": "core",
+                "type": "double"
+              },
+              {
+                "name": "isvalid",
+                "type": "smallint"
+              },
+              {
+                "name": "activetype",
+                "type": "smallint"
+              },
+              {
+                "name": "inventoryupdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "onsalestatus",
+                "type": "smallint"
+              },
+              {
+                "name": "minimumquantity",
+                "type": "int"
+              },
+              {
+                "name": "note",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "clickhousereader",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_read_username%",
+            "password": "%clickhouse_gzqp_prod_read_password%",
+            "column": [
+              "dt",
+              "product_code",
+              "product_weight",
+              "product_name",
+              "usa_west_stock",
+              "usa_west_transit",
+              "guantong_stock",
+              "create_time"
+            ],
+            "where": "dt=(SELECT max(dt) FROM supply_stock_batu_usa)",
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "supply_stock_batu_usa"
+                ],
+                "jdbcUrl": [
+                  "jdbc:clickhouse://%clickhouse_gzqp_prod_read_host%:%clickhouse_gzqp_prod_read_port%/%clickhouse_gzqp_prod_read_dbname%?socket_timeout=5000000"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_inventorycalculation_supply_supply_stock_batu_usa_tmp",
+            "fileName": "ods_inventorycalculation_supply_supply_stock_batu_usa_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "dt",
+                "type": "string"
+              },
+              {
+                "name": "product_code",
+                "type": "string"
+              },
+              {
+                "name": "product_weight",
+                "type": "string"
+              },
+              {
+                "name": "product_name",
+                "type": "string"
+              },
+              {
+                "name": "usa_west_stock",
+                "type": "int"
+              },
+              {
+                "name": "usa_west_transit",
+                "type": "int"
+              },
+              {
+                "name": "guantong_stock",
+                "type": "int"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

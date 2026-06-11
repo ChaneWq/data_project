@@ -1,0 +1,199 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ads_pricefix_order_bundle_sale_detail_tmp",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "string"
+              },
+              {
+                "index": "1",
+                "type": "string"
+              },
+              {
+                "index": "2",
+                "type": "string"
+              },
+              {
+                "index": "3",
+                "type": "string"
+              },
+              {
+                "index": "4",
+                "type": "double"
+              },
+              {
+                "index": "5",
+                "type": "double"
+              },
+              {
+                "index": "6",
+                "type": "double"
+              },
+              {
+                "index": "7",
+                "type": "double"
+              },
+              {
+                "index": "8",
+                "type": "double"
+              },
+              {
+                "index": "9",
+                "type": "double"
+              },
+              {
+                "index": "10",
+                "type": "double"
+              },
+              {
+                "index": "11",
+                "type": "double"
+              },
+              {
+                "index": "12",
+                "type": "double"
+              },
+              {
+                "index": "13",
+                "type": "double"
+              },
+              {
+                "index": "14",
+                "type": "double"
+              },
+              {
+                "index": "15",
+                "type": "double"
+              },
+              {
+                "index": "16",
+                "type": "double"
+              },
+              {
+                "index": "17",
+                "type": "double"
+              },
+              {
+                "index": "18",
+                "type": "double"
+              },
+              {
+                "index": "19",
+                "type": "double"
+              },
+              {
+                "index": "20",
+                "type": "double"
+              },
+              {
+                "index": "21",
+                "type": "double"
+              },
+              {
+                "index": "22",
+                "type": "double"
+              },
+              {
+                "index": "23",
+                "type": "double"
+              },
+              {
+                "index": "24",
+                "type": "double"
+              },
+              {
+                "index": "25",
+                "type": "double"
+              },
+              {
+                "index": "26",
+                "type": "double"
+              },
+              {
+                "index": "27",
+                "type": "double"
+              },
+              {
+                "index": "28",
+                "type": "double"
+              },
+              {
+                "index": "29",
+                "type": "double"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_write_username%",
+            "password": "%clickhouse_gzqp_prod_write_password%",
+            "column": [
+              "bundle",
+              "platform",
+              "brand",
+              "part_type",
+              "goods_cost",
+              "supplier_freight",
+              "supplier_profit_rate",
+              "source_90_avg_freight",
+              "pa_180_avg_freight",
+              "source_parttype_90_avg_freight",
+              "brand_90_avg_freight",
+              "weight_freight",
+              "bundle_90_avg_freight",
+              "bundle_profit_rate",
+              "high_frequency_price",
+              "hot_sale_price",
+              "brand_parttype_6_month_profit_rate",
+              "brand_6_month_profit_rate",
+              "source_6_month_profit_rate",
+              "sale_price_90_in_latest",
+              "sale_price_120_in_latest",
+              "sale_price_180_in_latest",
+              "sale_price_240_in_latest",
+              "sale_price_300_in_latest",
+              "sale_price_360_in_latest",
+              "sale_price_360_out_latest",
+              "order_cnt_30_in",
+              "order_cnt_60_in",
+              "order_cnt_90_in",
+              "no_order_date"
+            ],
+            "preSql": [
+              "truncate table ads_pricefix_order_bundle_sale_detail"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "ads_pricefix_order_bundle_sale_detail"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_gzqp_prod_write_host%:%clickhouse_gzqp_prod_write_port%/%clickhouse_gzqp_prod_write_dbname%?socket_timeout=5000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_dbqp_username%",
+            "password": "%mysql_dbqp_password%",
+            "column": [
+              "`ACESManagementId`",
+              "`CategoryProductId`",
+              "`BrandId`",
+              "`ProductId`",
+              "`PartNo`",
+              "`PartTypeId`",
+              "`BaseVehicleId`",
+              "`YearId`",
+              "`MakeId`",
+              "`MakeName`",
+              "`ModelId`",
+              "`ModelName`",
+              "`VehicleTypeId`",
+              "`VehicleTypeName`",
+              "`SubModelId`",
+              "`SubModelName`",
+              "`RegionId`",
+              "`RegionAbbr`",
+              "`RegionName`",
+              "`DriveTypeId`",
+              "`DriveTypeName`",
+              "`BodyNumDoorsId`",
+              "`BodyNumDoors`",
+              "`BodyTypeId`",
+              "`BodyTypeName`",
+              "`CylinderHeadTypeId`",
+              "`CylinderHeadTypeName`",
+              "`EngineBaseId`",
+              "`EngineBlockId`",
+              "`Liter`",
+              "`CC`",
+              "`CID`",
+              "`Cylinders`",
+              "`BlockType`",
+              "`AspirationId`",
+              "`AspirationName`",
+              "`FuelTypeId`",
+              "`FuelTypeName`",
+              "`PositionId`",
+              "`PositionName`",
+              "`Qty`",
+              "`FileName`",
+              "`SynState`",
+              "`CreateMan`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "where": "ACESManagementId>107466006",
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "acesmanage"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_dbqp_host%:%mysql_dbqp_port%/%mysql_dbqp_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_datasync_systemproduct_acesmanage_tmp",
+            "fileName": "ods_datasync_systemproduct_acesmanage_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "acesmanagementid",
+                "type": "bigint"
+              },
+              {
+                "name": "categoryproductid",
+                "type": "bigint"
+              },
+              {
+                "name": "brandid",
+                "type": "bigint"
+              },
+              {
+                "name": "productid",
+                "type": "bigint"
+              },
+              {
+                "name": "partno",
+                "type": "string"
+              },
+              {
+                "name": "parttypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "basevehicleid",
+                "type": "bigint"
+              },
+              {
+                "name": "yearid",
+                "type": "bigint"
+              },
+              {
+                "name": "makeid",
+                "type": "bigint"
+              },
+              {
+                "name": "makename",
+                "type": "string"
+              },
+              {
+                "name": "modelid",
+                "type": "bigint"
+              },
+              {
+                "name": "modelname",
+                "type": "string"
+              },
+              {
+                "name": "vehicletypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "vehicletypename",
+                "type": "string"
+              },
+              {
+                "name": "submodelid",
+                "type": "bigint"
+              },
+              {
+                "name": "submodelname",
+                "type": "string"
+              },
+              {
+                "name": "regionid",
+                "type": "bigint"
+              },
+              {
+                "name": "regionabbr",
+                "type": "string"
+              },
+              {
+                "name": "regionname",
+                "type": "string"
+              },
+              {
+                "name": "drivetypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "drivetypename",
+                "type": "string"
+              },
+              {
+                "name": "bodynumdoorsid",
+                "type": "bigint"
+              },
+              {
+                "name": "bodynumdoors",
+                "type": "string"
+              },
+              {
+                "name": "bodytypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "bodytypename",
+                "type": "string"
+              },
+              {
+                "name": "cylinderheadtypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "cylinderheadtypename",
+                "type": "string"
+              },
+              {
+                "name": "enginebaseid",
+                "type": "bigint"
+              },
+              {
+                "name": "engineblockid",
+                "type": "bigint"
+              },
+              {
+                "name": "liter",
+                "type": "string"
+              },
+              {
+                "name": "cc",
+                "type": "string"
+              },
+              {
+                "name": "cid",
+                "type": "string"
+              },
+              {
+                "name": "cylinders",
+                "type": "string"
+              },
+              {
+                "name": "blocktype",
+                "type": "string"
+              },
+              {
+                "name": "aspirationid",
+                "type": "bigint"
+              },
+              {
+                "name": "aspirationname",
+                "type": "string"
+              },
+              {
+                "name": "fueltypeid",
+                "type": "bigint"
+              },
+              {
+                "name": "fueltypename",
+                "type": "string"
+              },
+              {
+                "name": "positionid",
+                "type": "bigint"
+              },
+              {
+                "name": "positionname",
+                "type": "string"
+              },
+              {
+                "name": "qty",
+                "type": "int"
+              },
+              {
+                "name": "filename",
+                "type": "string"
+              },
+              {
+                "name": "synstate",
+                "type": "smallint"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "hdfsreader",
+          "parameter": {
+            "path": "%hdfs_external_path%/ads_onlineinventoryupdate_listing_sku_bundle_tmp",
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "index": "0",
+                "type": "string"
+              },
+              {
+                "index": "1",
+                "type": "string"
+              },
+              {
+                "index": "2",
+                "type": "string"
+              },
+              {
+                "index": "3",
+                "type": "string"
+              },
+              {
+                "index": "4",
+                "type": "string"
+              },
+              {
+                "index": "5",
+                "type": "string"
+              },
+              {
+                "index": "6",
+                "type": "string"
+              },
+              {
+                "index": "7",
+                "type": "string"
+              },
+              {
+                "index": "8",
+                "type": "string"
+              },
+              {
+                "index": "9",
+                "type": "string"
+              },
+              {
+                "index": "10",
+                "type": "string"
+              },
+              {
+                "index": "11",
+                "type": "string"
+              },
+              {
+                "index": "12",
+                "type": "string"
+              },
+              {
+                "index": "13",
+                "type": "string"
+              },
+              {
+                "index": "14",
+                "type": "string"
+              },
+              {
+                "index": "15",
+                "type": "string"
+              },
+              {
+                "index": "16",
+                "type": "string"
+              },
+              {
+                "index": "17",
+                "type": "string"
+              },
+              {
+                "index": "18",
+                "type": "string"
+              },
+              {
+                "index": "19",
+                "type": "string"
+              },
+              {
+                "index": "20",
+                "type": "string"
+              },
+              {
+                "index": "21",
+                "type": "string"
+              },
+              {
+                "index": "22",
+                "type": "string"
+              },
+              {
+                "index": "23",
+                "type": "string"
+              },
+              {
+                "index": "24",
+                "type": "string"
+              },
+              {
+                "index": "25",
+                "type": "string"
+              },
+              {
+                "index": "26",
+                "type": "double"
+              },
+              {
+                "index": "27",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "clickhousewriter",
+          "parameter": {
+            "username": "%clickhouse_gzqp_prod_write_username%",
+            "password": "%clickhouse_gzqp_prod_write_password%",
+            "column": [
+              "dt",
+              "item_id",
+              "platform",
+              "shop_name",
+              "shop_sku",
+              "source_shop",
+              "source_sku",
+              "parent_sku",
+              "supply_attr",
+              "bundle_components",
+              "bundle_new",
+              "product_line",
+              "brand",
+              "part_type",
+              "published_source",
+              "data_source",
+              "published_status",
+              "removal_reason",
+              "collating_batch",
+              "registrant",
+              "remark",
+              "weight",
+              "bundle_new_s",
+              "brands",
+              "part_type_s",
+              "create_time",
+              "shop_id",
+              "platform_code"
+            ],
+            "preSql": [
+              "ALTER TABLE sku_bundle DELETE WHERE dt=toString(today())"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "sku_bundle"
+                ],
+                "jdbcUrl": "jdbc:clickhouse://%clickhouse_gzqp_prod_write_host%:%clickhouse_gzqp_prod_write_port%/%clickhouse_gzqp_prod_write_dbname%?socket_timeout=5000000"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

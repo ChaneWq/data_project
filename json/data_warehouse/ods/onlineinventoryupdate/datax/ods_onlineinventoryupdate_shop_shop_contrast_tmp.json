@@ -1,0 +1,131 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ztxt_username%",
+            "password": "%mysql_ztxt_password%",
+            "column": [
+              "`id`",
+              "`platform_name`",
+              "`platform_code`",
+              "`platform_shop_id`",
+              "`goods_shop_id`",
+              "`goods_shop_code`",
+              "`goods_shop_name`",
+              "`amazon_shop_id`",
+              "`amazon_shop_code`",
+              "`amazon_shop_name`",
+              "`ebay_shop_id`",
+              "`ebay_shop_code`",
+              "`ebay_shop_name`",
+              "`ops_shop_id`",
+              "`ops_shop_code`",
+              "`ops_shop_name`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "t_platform_shop_contrast"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ztxt_host%:%mysql_ztxt_port%/%mysql_ztxt_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_onlineinventoryupdate_shop_shop_contrast_tmp",
+            "fileName": "ods_onlineinventoryupdate_shop_shop_contrast_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "int"
+              },
+              {
+                "name": "platform_name",
+                "type": "string"
+              },
+              {
+                "name": "platform_code",
+                "type": "string"
+              },
+              {
+                "name": "platform_shop_id",
+                "type": "int"
+              },
+              {
+                "name": "goods_shop_id",
+                "type": "int"
+              },
+              {
+                "name": "goods_shop_code",
+                "type": "string"
+              },
+              {
+                "name": "goods_shop_name",
+                "type": "string"
+              },
+              {
+                "name": "amazon_shop_id",
+                "type": "int"
+              },
+              {
+                "name": "amazon_shop_code",
+                "type": "string"
+              },
+              {
+                "name": "amazon_shop_name",
+                "type": "string"
+              },
+              {
+                "name": "ebay_shop_id",
+                "type": "int"
+              },
+              {
+                "name": "ebay_shop_code",
+                "type": "string"
+              },
+              {
+                "name": "ebay_shop_name",
+                "type": "string"
+              },
+              {
+                "name": "ops_shop_id",
+                "type": "int"
+              },
+              {
+                "name": "ops_shop_code",
+                "type": "string"
+              },
+              {
+                "name": "ops_shop_name",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

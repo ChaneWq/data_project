@@ -1,0 +1,161 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ops_username%",
+            "password": "%mysql_ops_password%",
+            "column": [
+              "`InitialOrderDetailId`",
+              "`InitialOrderId`",
+              "`ReferenceSKU`",
+              "`ProductSku`",
+              "`SellerSKU`",
+              "`SalesQty`",
+              "`SalesPrice`",
+              "`Freight`",
+              "`TaxesFees`",
+              "`Currency`",
+              "`ItemID`",
+              "`TransactionId`",
+              "`IsDisassembly`",
+              "`Remark`",
+              "`EBayTransactionID`",
+              "`ASIN`",
+              "`CreateMan`",
+              "`Title`",
+              "`CreateDateTime`",
+              "`TrMan`",
+              "`TrDateTime`",
+              "`TrVersion`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "InitialOrderDetail"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ops_host%:%mysql_ops_port%/%mysql_ops_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_pricefix_order_initialorderdetail_tmp",
+            "fileName": "ods_pricefix_order_initialorderdetail_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "initialorderdetailid",
+                "type": "bigint"
+              },
+              {
+                "name": "initialorderid",
+                "type": "bigint"
+              },
+              {
+                "name": "referencesku",
+                "type": "string"
+              },
+              {
+                "name": "productsku",
+                "type": "string"
+              },
+              {
+                "name": "sellersku",
+                "type": "string"
+              },
+              {
+                "name": "salesqty",
+                "type": "int"
+              },
+              {
+                "name": "salesprice",
+                "type": "double"
+              },
+              {
+                "name": "freight",
+                "type": "double"
+              },
+              {
+                "name": "taxesfees",
+                "type": "double"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "itemid",
+                "type": "string"
+              },
+              {
+                "name": "transactionid",
+                "type": "string"
+              },
+              {
+                "name": "isdisassembly",
+                "type": "smallint"
+              },
+              {
+                "name": "remark",
+                "type": "string"
+              },
+              {
+                "name": "ebaytransactionid",
+                "type": "string"
+              },
+              {
+                "name": "asin",
+                "type": "string"
+              },
+              {
+                "name": "createman",
+                "type": "string"
+              },
+              {
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "name": "createdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trman",
+                "type": "string"
+              },
+              {
+                "name": "trdatetime",
+                "type": "timestamp"
+              },
+              {
+                "name": "trversion",
+                "type": "timestamp"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

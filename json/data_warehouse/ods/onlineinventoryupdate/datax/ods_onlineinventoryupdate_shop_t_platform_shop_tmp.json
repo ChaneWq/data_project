@@ -1,0 +1,163 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 10485760
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ztxt_username%",
+            "password": "%mysql_ztxt_password%",
+            "column": [
+              "`id`",
+              "`platform_code`",
+              "`platform_name`",
+              "`shop_code`",
+              "`shop_name`",
+              "`shop_name_alias`",
+              "`max_online_stock`",
+              "`inventory_id`",
+              "`create_time`",
+              "`update_time`",
+              "`preposition`",
+              "`image_url`",
+              "`daily_publication_volume`",
+              "`brand_name`",
+              "`api_url`",
+              "`sku_chain_id`",
+              "`sku_code`",
+              "`create_user_id`",
+              "`update_user_id`",
+              "`delete_flag`",
+              "`daily_start_time`",
+              "`status`"
+
+
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "t_platform_shop"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ztxt_host%:%mysql_ztxt_port%/%mysql_ztxt_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_onlineinventoryupdate_shop_t_platform_shop_tmp",
+            "fileName": "ods_onlineinventoryupdate_shop_t_platform_shop_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "int"
+              },
+              {
+                "name": "platform_code",
+                "type": "string"
+              },
+              {
+                "name": "platform_name",
+                "type": "string"
+              },
+              {
+                "name": "shop_code",
+                "type": "string"
+              },
+              {
+                "name": "shop_name",
+                "type": "string"
+              },
+              {
+                "name": "shop_name_alias",
+                "type": "string"
+              },
+              {
+                "name": "max_online_stock",
+                "type": "int"
+              },
+              {
+                "name": "inventory_id",
+                "type": "string"
+              },
+              {
+                "name": "create_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "update_time",
+                "type": "timestamp"
+              },
+              {
+                "name": "preposition",
+                "type": "string"
+              },
+              {
+                "name": "image_url",
+                "type": "string"
+              },
+              {
+                "name": "daily_publication_volume",
+                "type": "int"
+              },
+              {
+                "name": "brand_name",
+                "type": "string"
+              },
+              {
+                "name": "api_url",
+                "type": "string"
+              },
+              {
+                "name": "sku_chain_id",
+                "type": "bigint"
+              },
+              {
+                "name": "sku_code",
+                "type": "string"
+              },
+              {
+                "name": "create_user_id",
+                "type": "int"
+              },
+              {
+                "name": "update_user_id",
+                "type": "int"
+              },
+              {
+                "name": "delete_flag",
+                "type": "int"
+              },
+              {
+                "name": "daily_start_time",
+                "type": "string"
+              },
+              {
+                "name": "status",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 3,
+        "byte": 1048576
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0.02
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "%mysql_ztxt_username%",
+            "password": "%mysql_ztxt_password%",
+            "column": [
+              "`id`",
+              "`listing_id`",
+              "`positive_feedback_rating`",
+              "`feedback_count`",
+              "`avg_feedback_rating`",
+              "`buy_box_winner`",
+              "`buy_box_listing_price`",
+              "`buy_box_shipping_price`",
+              "`sales_rank_cate1`",
+              "`sales_rank_cate2`",
+              "`sales_rank1`",
+              "`sales_rank2`",
+              "`small_sales_rankings`",
+              "`deleted_flag`",
+              "`create_time`",
+              "`update_time`",
+              "`create_user_id`",
+              "`update_user_id`"
+            ],
+            "splitPk": "",
+            "connection": [
+              {
+                "table": [
+                  "listing_info_amazon_exp"
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://%mysql_ztxt_host%:%mysql_ztxt_port%/%mysql_ztxt_dbname%"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "hdfswriter",
+          "parameter": {
+            "defaultFS": "hdfs://%hdfs_host%",
+            "fileType": "orc",
+            "path": "%hdfs_external_path%/ods_zt_listing_info_amazon_exp_tmp",
+            "fileName": "ods_zt_listing_info_amazon_exp_tmp",
+            "writeMode": "truncate",
+            "fieldDelimiter": "\u0001",
+            "column": [
+              {
+                "name": "id",
+                "type": "bigint"
+              },
+              {
+                "name": "listing_id",
+                "type": "bigint"
+              },
+              {
+                "name": "positive_feedback_rating",
+                "type": "double"
+              },
+              {
+                "name": "feedback_count",
+                "type": "bigint"
+              },
+              {
+                "name": "avg_feedback_rating",
+                "type": "string"
+              },
+              {
+                "name": "buy_box_winner",
+                "type": "bigint"
+              },
+              {
+                "name": "buy_box_listing_price",
+                "type": "double"
+              },
+              {
+                "name": "buy_box_shipping_price",
+                "type": "double"
+              },
+              {
+                "name": "sales_rank_cate1",
+                "type": "string"
+              },
+              {
+                "name": "sales_rank_cate2",
+                "type": "string"
+              },
+              {
+                "name": "sales_rank1",
+                "type": "bigint"
+              },
+              {
+                "name": "sales_rank2",
+                "type": "bigint"
+              },
+              {
+                "name": "small_sales_rankings",
+                "type": "string"
+              },
+              {
+                "name": "deleted_flag",
+                "type": "bigint"
+              },
+              {
+                "name": "create_time",
+                "type": "string"
+              },
+              {
+                "name": "update_time",
+                "type": "string"
+              },
+              {
+                "name": "create_user_id",
+                "type": "bigint"
+              },
+              {
+                "name": "update_user_id",
+                "type": "bigint"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
